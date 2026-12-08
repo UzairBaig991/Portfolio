@@ -301,32 +301,30 @@ html[data-style=glass] .statement-text .w {
 }
 
 /* === ANIMATED THEME-MATCHED LIQUID GLASS BUBBLE CURSOR === */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active summary,
-  body.custom-cursor-active [role="button"] {
-    cursor: none !important;
-  }
-  body.custom-cursor-active input,
-  body.custom-cursor-active textarea {
-    cursor: text !important;
-  }
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active summary,
+body.custom-cursor-active [role="button"] {
+  cursor: none !important;
+}
+body.custom-cursor-active input,
+body.custom-cursor-active textarea {
+  cursor: text !important;
 }
 
 #custom-cursor-layer {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 2147483647;
   pointer-events: none;
   overflow: hidden;
-  display: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active #custom-cursor-layer {
-    display: block;
-  }
+body.custom-cursor-active #custom-cursor-layer {
+  display: block !important;
+  opacity: 1 !important;
 }
 
 /* Pinpoint high-visibility center dot */
@@ -3134,11 +3132,8 @@ paletteDots.forEach(btn => {
   });
 })();
 
-/* === CUSTOM LIQUID-GLASS BUBBLE CURSOR ENGINE (120Hz/144Hz ULTRA-SMOOTH) === */
+/* === CUSTOM LIQUID-GLASS BUBBLE CURSOR ENGINE (UNIVERSAL 120Hz/144Hz ULTRA-SMOOTH) === */
 (function initCustomBubbleCursor() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   const layer = document.getElementById('custom-cursor-layer');
   const dot = document.getElementById('cursor-dot');
   const bubblePos = document.getElementById('cursor-bubble-pos');
@@ -3147,8 +3142,6 @@ paletteDots.forEach(btn => {
   const poolDots = Array.from(document.querySelectorAll('.cursor-pool-dot'));
   if (!layer || !dot || !bubblePos || !bubble || !label) return;
 
-  document.body.classList.add('custom-cursor-active');
-
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
   let curX = mouseX;
@@ -3156,15 +3149,41 @@ paletteDots.forEach(btn => {
   let lastTarget = null;
   let rafId = 0;
   let lastTime = 0;
+  let isActive = false;
 
-  // Pre-allocated trail nodes (zero DOM allocation during movement)
   const trail = poolDots.map((el, i) => ({
     el,
     x: mouseX,
     y: mouseY,
-    scale: Math.max(0.28, 0.78 - i * 0.11),
-    alpha: Math.max(0.12, 0.52 - i * 0.07)
+    scale: Math.max(0.32, 0.85 - i * 0.11),
+    alpha: Math.max(0.18, 0.65 - i * 0.08)
   }));
+
+  function enableCursor(x, y) {
+    if (!isActive) {
+      isActive = true;
+      curX = x;
+      curY = y;
+      trail.forEach(n => { n.x = x; n.y = y; });
+      document.body.classList.add('custom-cursor-active');
+    }
+  }
+
+  function disableCursor() {
+    if (isActive) {
+      isActive = false;
+      document.body.classList.remove('custom-cursor-active');
+    }
+  }
+
+  function spawnClickRipple(x, y) {
+    const r = document.createElement('span');
+    r.className = 'cursor-click-ripple';
+    r.style.setProperty('--rx', `${x.toFixed(1)}px`);
+    r.style.setProperty('--ry', `${y.toFixed(1)}px`);
+    layer.appendChild(r);
+    setTimeout(() => r.remove(), 620);
+  }
 
   function updateCursorHoverState(target) {
     if (!target || target === lastTarget) return;
@@ -3198,8 +3217,7 @@ paletteDots.forEach(btn => {
     const dt = lastTime ? Math.min(34, now - lastTime) : 16.67;
     lastTime = now;
 
-    // Frame-rate independent exponential smoothing (tau = 24ms -> snappy, silky-smooth glide)
-    const k = 1 - Math.exp(-dt / 24);
+    const k = 1 - Math.exp(-dt / 22);
     const dx = mouseX - curX;
     const dy = mouseY - curY;
     curX += dx * k;
@@ -3209,38 +3227,35 @@ paletteDots.forEach(btn => {
     const vy = dy * k;
     const speed = Math.hypot(vx, vy);
 
-    // Move outer bubble container on GPU compositor thread
     bubblePos.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
 
-    // Subtle organic liquid stretch on inner bubble
     const isCard = layer.classList.contains('is-card');
     if (isCard || speed < 0.35) {
       bubble.style.transform = 'translate3d(0,0,0)';
     } else {
       const angle = Math.atan2(vy, vx) * (180 / Math.PI);
-      const stretch = Math.min(speed * 0.015, 0.24);
+      const stretch = Math.min(speed * 0.016, 0.26);
       const sx = (1 + stretch).toFixed(3);
       const sy = (1 - stretch * 0.48).toFixed(3);
       bubble.style.transform = `rotate(${angle.toFixed(1)}deg) scale(${sx}, ${sy})`;
     }
 
-    // Update pre-allocated micro-bubble chain with zero DOM churn
     let prevX = curX;
     let prevY = curY;
-    const tk = 1 - Math.exp(-dt / 32);
-    const showTrail = !isCard && speed > 0.8;
+    const tk = 1 - Math.exp(-dt / 30);
+    const showTrail = !isCard && speed > 0.65;
     for (let i = 0; i < trail.length; i++) {
       const node = trail[i];
       node.x += (prevX - node.x) * tk;
       node.y += (prevY - node.y) * tk;
       prevX = node.x;
       prevY = node.y;
-      const op = showTrail ? Math.min(node.alpha, speed * 0.045) : 0;
+      const op = showTrail ? Math.min(node.alpha, speed * 0.055) : 0;
       node.el.style.opacity = op.toFixed(2);
       node.el.style.transform = `translate3d(${node.x.toFixed(2)}px, ${node.y.toFixed(2)}px, 0) scale(${node.scale})`;
     }
 
-    if (Math.hypot(mouseX - curX, mouseY - curY) > 0.08 || speed > 0.15) {
+    if (Math.hypot(mouseX - curX, mouseY - curY) > 0.08 || speed > 0.12) {
       rafId = requestAnimationFrame(tick);
     } else {
       bubble.style.transform = 'translate3d(0,0,0)';
@@ -3250,27 +3265,46 @@ paletteDots.forEach(btn => {
     }
   }
 
-  window.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    // Instant 0ms hardware-level update for the precision center dot
+  function handleMove(x, y, target) {
+    enableCursor(x, y);
+    mouseX = x;
+    mouseY = y;
     dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-    updateCursorHoverState(e.target);
+    updateCursorHoverState(target);
     if (!rafId) {
       lastTime = 0;
       rafId = requestAnimationFrame(tick);
     }
+  }
+
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') { disableCursor(); return; }
+    handleMove(e.clientX, e.clientY, e.target);
   }, { passive: true });
 
+  window.addEventListener('mousemove', e => {
+    handleMove(e.clientX, e.clientY, e.target);
+  }, { passive: true });
+
+  window.addEventListener('touchstart', disableCursor, { passive: true });
+
   window.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch') { disableCursor(); return; }
+    enableCursor(e.clientX, e.clientY);
     layer.classList.add('is-pressed');
+    spawnClickRipple(e.clientX, e.clientY);
   }, { passive: true });
 
   window.addEventListener('pointerup', () => {
     layer.classList.remove('is-pressed');
   }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    layer.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    if (isActive) layer.style.opacity = '1';
+  });
 })();
 
 /* === TOP SCROLL PROGRESS BEAM === */
