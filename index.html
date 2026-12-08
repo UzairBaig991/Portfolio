@@ -752,6 +752,307 @@ html.light .cursor-bubble {
   opacity: 0;
 }
 
+
+/* === UNIQUE SIGNATURE FEATURES === */
+
+/* 1. Matrix Code Rain Canvas */
+#matrix-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+html.matrix-on #matrix-canvas {
+  opacity: 0.24;
+}
+
+/* 2. Interactive Developer Terminal (terminal.sh) */
+.term-shell {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.term-chip {
+  border: 1px solid var(--g-hi, var(--line));
+  background: var(--g-soft);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 500 0.75rem/1.2 var(--mono);
+  transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s var(--ease);
+}
+.term-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-2px);
+}
+.term-output {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border: 1px solid var(--g-line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  max-height: 310px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term-line-cmd {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.term-line-muted {
+  color: var(--muted);
+}
+.term-line-ok {
+  color: #34d399;
+}
+.term-line a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.term-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--g-hi, var(--line));
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.term-input-row:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.term-prompt {
+  color: var(--accent-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.term-input-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--fg);
+  font: inherit;
+}
+
+/* 3. Interactive Skill Constellation Canvas */
+.constellation-box {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 44vw, 430px);
+  border: 1px solid var(--g-line);
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 9%, transparent), color-mix(in srgb, var(--bg) 75%, transparent) 72%);
+  overflow: hidden;
+}
+#skill-constellation-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.constellation-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font: 400 0.75rem/1 var(--mono);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 76%, transparent);
+  border: 1px solid var(--g-line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  pointer-events: none;
+}
+
+/* 4. 3D Holographic Developer ID Pass */
+.holo-wrap {
+  perspective: 1100px;
+  display: grid;
+  place-items: center;
+}
+.holo-id-card {
+  --hx: 50%;
+  --hy: 50%;
+  --hrx: 0deg;
+  --hry: 0deg;
+  position: relative;
+  width: min(100%, 420px);
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--g-hi));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, var(--accent)), color-mix(in srgb, var(--bg) 95%, var(--accent2)));
+  box-shadow: 0 28px 65px -24px rgba(0,0,0,0.75), 0 0 38px -12px var(--glow);
+  transform: rotateX(var(--hrx)) rotateY(var(--hry));
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+.holo-id-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--hx) var(--hy), rgba(255,255,255,0.22), color-mix(in srgb, var(--accent) 18%, transparent) 38%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+.holo-id-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg at var(--hx) var(--hy), transparent 0deg, color-mix(in srgb, var(--accent) 22%, transparent) 60deg, color-mix(in srgb, var(--accent2) 22%, transparent) 140deg, transparent 220deg);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+.holo-id-card > * {
+  position: relative;
+  z-index: 2;
+}
+.holo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font: 500 0.7rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.holo-chip-badge {
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.holo-body {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.holo-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 28%;
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 20px -6px var(--glow);
+}
+.holo-meta h3 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+.holo-meta p {
+  margin: 0;
+  font: 400 0.8125rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.holo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-block: 1px solid var(--g-line);
+  margin-bottom: 14px;
+  font-family: var(--mono);
+}
+.holo-grid small {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.holo-grid b {
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+.holo-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.holo-actions button {
+  flex: 1;
+  min-height: 36px;
+  font: 500 0.75rem/1 var(--mono);
+  border: 1px solid var(--g-hi);
+  background: var(--g-soft);
+  border-radius: 6px;
+  padding: 0 10px;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.holo-actions button:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.holo-barcode {
+  margin-top: 14px;
+  height: 18px;
+  opacity: 0.45;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 5px, var(--fg) 5px 8px, transparent 8px 10px, var(--fg) 10px 11px, transparent 11px 15px);
+}
+
+/* 5. Glass Toast Notification */
+#glass-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 9800;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--g-hi));
+  background: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  box-shadow: 0 18px 44px rgba(0,0,0,0.6), 0 0 24px -6px var(--glow);
+  color: var(--fg);
+  font: 500 0.8125rem/1.2 var(--mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#glass-toast::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+#glass-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 </style>
 <script>
 (function(){
@@ -769,6 +1070,8 @@ html.light .cursor-bubble {
 </head>
 <body>
 <div id="scroll-beam" aria-hidden="true"><span id="scroll-beam-bar"></span></div>
+<canvas id="matrix-canvas" aria-hidden="true"></canvas>
+<div id="glass-toast" role="status" aria-live="polite"></div>
 <div id="custom-cursor-layer" aria-hidden="true">
   <div class="cursor-trail-pool" id="cursor-trail-pool">
     <span class="cursor-pool-dot"></span>
@@ -858,10 +1161,14 @@ html.light .cursor-bubble {
         </i>
         <span>Switch theme</span>
       </button>
-      <a class="rail-item" href="mailto:baiguzair53@gmail.com">
+      <button class="rail-item" id="sound-toggle-btn" type="button" aria-label="Toggle UI sound effects">
+        <i class="rail-ico"><svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></i>
+        <span id="sound-toggle-label">Sound FX: Off</span>
+      </button>
+      <button class="rail-item" type="button" data-copy-email aria-label="Copy email address">
         <i class="rail-ico"><svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="m21 3-7.5 18-4-7-7-4Z M9.5 14 21 3"></path></svg></i>
-        <span>baiguzair53@gmail.com</span>
-      </a>
+        <span>Copy email</span>
+      </button>
     </div>
   </aside>
 
@@ -955,7 +1262,7 @@ html.light .cursor-bubble {
           <span>bs software engineering @ riphah international university<b>✦</b></span>
           <span>web dev intern @ arch technologies<b>✦</b></span>
           <span>android dev intern @ crixsoft solution<b>✦</b></span>
-          <span>45+ software projects shipped<b>✦</b></span>
+          <span>46+ software projects shipped<b>✦</b></span>
           <span>c++ · python · react.js · node.js · flutter · kotlin<b>✦</b></span>
         </span>
         <span class="ticker-group">
@@ -963,7 +1270,7 @@ html.light .cursor-bubble {
           <span>bs software engineering @ riphah international university<b>✦</b></span>
           <span>web dev intern @ arch technologies<b>✦</b></span>
           <span>android dev intern @ crixsoft solution<b>✦</b></span>
-          <span>45+ software projects shipped<b>✦</b></span>
+          <span>46+ software projects shipped<b>✦</b></span>
           <span>c++ · python · react.js · node.js · flutter · kotlin<b>✦</b></span>
         </span>
         <span class="ticker-group">
@@ -971,7 +1278,7 @@ html.light .cursor-bubble {
           <span>bs software engineering @ riphah international university<b>✦</b></span>
           <span>web dev intern @ arch technologies<b>✦</b></span>
           <span>android dev intern @ crixsoft solution<b>✦</b></span>
-          <span>45+ software projects shipped<b>✦</b></span>
+          <span>46+ software projects shipped<b>✦</b></span>
           <span>c++ · python · react.js · node.js · flutter · kotlin<b>✦</b></span>
         </span>
       </div>
@@ -997,7 +1304,7 @@ html.light .cursor-bubble {
       <nav aria-label="Footer">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#work">Projects (45)</a>
+        <a href="#work">Projects (46)</a>
         <a href="#blog">Blog</a>
         <a href="#contact">Contact</a>
         <a href="#links">All Links</a>
@@ -1066,7 +1373,7 @@ html.light .cursor-bubble {
       <span class="eyebrow">Search this site (Esc to close)</span>
       <span class="search-input">
         <svg aria-hidden="true" fill="none" height="28" viewBox="0 0 24 24" width="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-        <input id="search-input-field" placeholder="Search 45 projects, skills, internships, articles..."/>
+        <input id="search-input-field" placeholder="Search 46 projects, skills, internships, articles..."/>
       </span>
     </label>
     <div aria-live="polite">
@@ -1079,7 +1386,7 @@ html.light .cursor-bubble {
 </dialog>
 
 <script>
-const PROJECTS = [{"slug": "astraledger", "title": "Astraledger", "category": "Node.js", "group": "Web", "year": "2025–26", "stage": "Live", "highlight": "GST & billing invoice suite", "image": "images/astraledger.jpeg", "url": "https://github.com/UzairBaig991?tab=repositories", "repoUrl": "https://github.com/UzairBaig991?tab=repositories", "role": "Founder & Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Web App", "GST Billing", "CRUD"], "summary": "Web-based invoice management system enabling shop owners to manage invoices and generate GST, service, and non-GST bills.", "problem": "Small business and shop owners frequently struggle with complex accounting software when they simply need to generate accurate GST, service, and non-GST bills and track customer invoices.", "idea": "Engineer a streamlined, fast web-based invoice management platform tailored to real-world shop billing workflows.", "features": ["Generate GST, non-GST, and service invoices in under a minute", "Interactive billing dashboard designed for shop owners", "Customer and invoice ledger with full CRUD operations", "Print-ready and shareable invoice formatting"]}, {"slug": "enterprise-flow-erp", "title": "Enterprise Flow ERP", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Enterprise-level workflow ERP", "image": "images/ERP-System.jpeg", "url": "https://github.com/UzairBaig991/Enterprise-Flow-ERP", "repoUrl": "https://github.com/UzairBaig991/Enterprise-Flow-ERP", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Enterprise", "ERP", "REST API"], "summary": "Complete interactive enterprise-level ERP system allowing organizations to manage core business tasks, resources, and operations seamlessly.", "problem": "Enterprise resource planning suites are often prohibitively expensive and fragmented for growing teams.", "idea": "Provide an integrated, zero-cost interactive ERP platform where users can execute tasks, monitor workflows, and manage operations in one unified workspace.", "features": ["Centralized enterprise dashboard for operations and task tracking", "Modular workflow execution across business units", "Responsive web interface powered by a Node.js backend", "Real-time status tracking and resource allocation"]}, {"slug": "uzair-mart", "title": "UzairMart — E-Commerce App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Native Android shopping experience", "image": "images/uzair-mart.jpeg", "url": "https://github.com/UzairBaig991/UzairMart", "repoUrl": "https://github.com/UzairBaig991/UzairMart", "role": "Solo Android Developer", "tags": ["Kotlin", "Android SDK", "Material UI", "E-Commerce"], "summary": "Complete interactive e-commerce Android application in Kotlin featuring product discovery, shopping cart management, and checkout flows.", "problem": "Mobile shoppers expect snappy native performance, intuitive cart management, and frictionless checkout on Android devices.", "idea": "Build a native Kotlin Android storefront with clean Material Design components and smooth cart state management.", "features": ["Product catalog browsing with category filters and rich item views", "Interactive shopping cart with live quantity and total calculation", "Streamlined multi-step mobile checkout workflow", "Engineered natively in Kotlin for Android"]}, {"slug": "recipe-finder-ai", "title": "Recipe Finder AI App", "category": "Flutter", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "AI-powered recipe generator", "image": "images/recipe-finder.jpeg", "url": "https://github.com/UzairBaig991/Recipe-Finder", "repoUrl": "https://github.com/UzairBaig991/Recipe-Finder", "role": "Solo Mobile Developer", "tags": ["Flutter", "Dart", "AI Integration", "Cross-Platform"], "summary": "Cross-platform Flutter Recipe Finder app where users can search dishes, save custom recipes, and use AI to generate new recipes on demand.", "problem": "Home cooks often want instant recipe ideas from the ingredients they have on hand alongside a personal cookbook.", "idea": "Combine custom recipe creation, smart search, and AI-powered recipe generation inside a single Flutter mobile app.", "features": ["AI-assisted recipe generation from ingredients and user prompts", "Fast recipe search with step-by-step preparation guides", "Create, edit, and organize personal recipes", "Fluid cross-platform animations built with Flutter & Dart"]}, {"slug": "connect-hub", "title": "ConnectHub Social Platform", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Full-stack social feed & reactions", "image": "images/connecthub.jpeg", "url": "https://github.com/UzairBaig991/Connect-Hub", "repoUrl": "https://github.com/UzairBaig991/Connect-Hub", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "React.js", "Tailwind CSS", "Full-Stack"], "summary": "Social media platform built with Node.js, React.js, and Tailwind CSS where users publish posts, interact, and react with likes and dislikes.", "problem": "Modern social feeds require responsive UI state updates and clean backend API synchronization for user interactions.", "idea": "Create a full-stack community platform using React.js, Tailwind CSS, and Node.js supporting posts, feeds, and instant reactions.", "features": ["Interactive community feed with post publishing", "Like and dislike reaction system with instant UI feedback", "Responsive component design styled with Tailwind CSS", "RESTful Node.js backend architecture"]}, {"slug": "stockwise-ai", "title": "StockWise AI — Stock & Market Predictor", "category": "Python", "group": "AI & FinTech", "year": "2026", "stage": "Completed", "highlight": "AI-driven market analytics & forecasting", "image": "images/stockwise-ai.jpeg", "url": "https://github.com/UzairBaig991/StockWise-AI", "repoUrl": "https://github.com/UzairBaig991/StockWise-AI", "role": "Solo AI & Python Developer", "tags": ["Python", "AI / ML", "Financial Analytics", "Forecasting"], "summary": "AI-powered stock analysis and market trend prediction platform built in Python using technical indicators and machine learning models.", "problem": "Retail traders struggle to synthesize historical price action, momentum indicators, and trend signals quickly.", "idea": "Engineer an AI-driven market intelligence engine in Python that evaluates multi-horizon stock trends and confidence scores.", "features": ["Time-series trend forecasting and momentum signal scoring", "Automated technical indicator pipeline (RSI, MACD, EMA)", "Clean data visualization and predictive confidence metrics", "Modular Python machine learning architecture"]}, {"slug": "autoflow-automation", "title": "AutoFlow — Workflow Automation Engine", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Visual pipeline & task automation", "image": "images/autoflow.jpeg", "url": "https://github.com/UzairBaig991/AutoFlow", "repoUrl": "https://github.com/UzairBaig991/AutoFlow", "role": "Solo Full-Stack Developer", "tags": ["TypeScript", "React.js", "Workflow Engine", "Automation"], "summary": "TypeScript workflow automation platform for designing, connecting, and executing multi-step digital pipelines and automated tasks.", "problem": "Repetitive development and business tasks waste hours when triggers and actions are not connected in a unified pipeline.", "idea": "Build a strongly-typed workflow automation engine in TypeScript where triggers, conditions, and actions execute reliably.", "features": ["Node-based workflow pipeline builder and execution engine", "Event-driven triggers with retry and error-handling logic", "End-to-end TypeScript type safety across pipeline steps", "Real-time execution logs and latency telemetry"]}, {"slug": "pharmacare-portal", "title": "PharmaCare — Digital Pharmacy Platform", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Live Vercel healthcare & medicine portal", "image": "images/pharmacare-web.jpeg", "url": "https://pharmacare-woad.vercel.app", "repoUrl": "https://github.com/UzairBaig991/pharmacare", "role": "Solo Full-Stack Developer", "tags": ["JavaScript", "Web App", "Healthcare", "Vercel Live"], "summary": "Live web-based digital pharmacy and healthcare portal deployed on Vercel for browsing medicines, healthcare products, and prescriptions.", "problem": "Patients need a fast, accessible web portal to browse verified medicines, check availability, and order healthcare essentials online.", "idea": "Build and deploy PharmaCare as a responsive modern web application on Vercel with instant search and cart flows.", "features": ["Live production deployment on Vercel (pharmacare-woad.vercel.app)", "Interactive medicine catalog with category filtering and search", "Streamlined prescription and healthcare cart workflow", "Responsive healthcare UI across desktop and mobile browsers"]}, {"slug": "royalludo-game", "title": "RoyalLudo — Multiplayer Board Game", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Interactive 4-player turn & dice engine", "image": "images/royalludo.jpeg", "url": "https://github.com/UzairBaig991/RoyalLudo", "repoUrl": "https://github.com/UzairBaig991/RoyalLudo", "role": "Solo Game & Frontend Developer", "tags": ["TypeScript", "Game Engine", "State Machine", "Interactive UI"], "summary": "Full-featured 4-player Ludo board game engineered in TypeScript with deterministic finite-state turn logic, dice physics, and token collision rules.", "problem": "Recreating classic 4-player Ludo in the browser requires strict state-machine validation for safe zones, captures, bonus rolls, and home paths.", "idea": "Architect a clean TypeScript game engine for RoyalLudo with smooth token movement animations and rule enforcement.", "features": ["Complete 4-player Ludo ruleset including safe stars, captures, and extra turns", "Deterministic TypeScript state machine managing turns and valid moves", "Animated dice rolling and token path stepping", "Responsive royal-themed board graphics"]}, {"slug": "ludoverse-arena", "title": "LudoVerse — Modern Ludo Arena", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Real-time match arena & board physics", "image": "images/ludoverse.jpeg", "url": "https://github.com/UzairBaig991/LudoVerse", "repoUrl": "https://github.com/UzairBaig991/LudoVerse", "role": "Solo TypeScript Developer", "tags": ["TypeScript", "React", "Multiplayer UI", "Game Logic"], "summary": "Next-generation LudoVerse match platform built with TypeScript featuring arena lobbies, customizable match timers, and vector board rendering.", "problem": "Casual board game players want a fast, modern arena UI with customizable match modes (2P/4P) and instant turn feedback.", "idea": "Build LudoVerse in TypeScript with modular board rendering, turn timers, and interactive player HUDs.", "features": ["2-Player and 4-Player arena match modes with turn countdown timers", "Crisp vector board grid and smooth token transitions", "Strongly-typed game action dispatcher in TypeScript", "Interactive scoreboard and match summary screen"]}, {"slug": "ecoswap-flutter", "title": "EcoSwap — Sustainable Item Exchange App", "category": "Flutter", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Eco-friendly peer-to-peer swap marketplace", "image": "images/ecoswap.jpeg", "url": "https://github.com/UzairBaig991/EcoSwap-MAD-Project", "repoUrl": "https://github.com/UzairBaig991/EcoSwap-MAD-Project", "role": "Solo Flutter Developer", "tags": ["Flutter", "Dart", "Mobile App", "Sustainability"], "summary": "Cross-platform Flutter mobile application enabling users to swap pre-loved items sustainably instead of discarding them.", "problem": "Consumer waste grows when reusable electronics, books, and household items are thrown away instead of exchanged locally.", "idea": "Build EcoSwap for Mobile Application Development (MAD) using Flutter and Dart so users can list items and propose cashless swaps.", "features": ["Item listing feed with eco-categories and condition badges", "Peer-to-peer swap proposal and matching workflow", "Cross-platform iOS and Android UI built with Flutter & Dart", "Clean green-tech aesthetic promoting circular economy habits"]}, {"slug": "maze-solver", "title": "Maze Solver (DFS & BFS)", "category": "DSA", "group": "Core CS", "year": "2025", "stage": "Completed", "highlight": "Visual graph pathfinding engine", "image": "images/maze-solver.png", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Algorithm Developer", "tags": ["Python", "DSA", "DFS", "BFS", "Graph Algorithms"], "summary": "Visual maze solver using Depth-First Search (DFS) and Breadth-First Search (BFS) graph traversal algorithms in Python.", "problem": "Comparing shortest-path optimality (BFS) against deep branch exploration (DFS) is far clearer when visualized step by step on a grid graph.", "idea": "Implement an interactive visual maze solver in Python that animates DFS and BFS graph traversal side by side.", "features": ["Visual comparison of Depth-First Search (stack) and Breadth-First Search (queue)", "Real-time rendering of visited cells, frontier nodes, and shortest path", "Demonstrates time and space complexity trade-offs in graph theory", "Clean modular Python data structures"]}, {"slug": "pdfforge-toolkit", "title": "PDFForge — Document & PDF Toolkit", "category": "PHP", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Server-side PDF generation & processing", "image": "images/pdfforge.jpeg", "url": "https://github.com/UzairBaig991/PDFForge", "repoUrl": "https://github.com/UzairBaig991/PDFForge", "role": "Solo Backend & PHP Developer", "tags": ["PHP", "Document Processing", "PDF Engine", "Web Utility"], "summary": "PHP web toolkit for generating, formatting, watermarking, and exporting dynamic PDF documents on the server.", "problem": "Businesses and students frequently need a fast web utility to generate structured PDF reports and transform document templates.", "idea": "Engineer PDFForge in PHP to handle server-side document templating, watermarking, and instant PDF streaming.", "features": ["Dynamic HTML/template-to-PDF generation in PHP", "Custom watermarking, metadata stamping, and page formatting", "Fast server-side streaming for instant browser downloads", "Clean web dashboard for document upload and export"]}, {"slug": "os-simulator-kernel", "title": "OS Simulator — CPU & Memory Visualizer", "category": "HTML/JS", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Interactive CPU scheduling & paging simulator", "image": "images/os-simulator.jpeg", "url": "https://github.com/UzairBaig991/OS-Simulator", "repoUrl": "https://github.com/UzairBaig991/OS-Simulator", "role": "Solo Systems & JS Developer", "tags": ["JavaScript", "Operating Systems", "CPU Scheduling", "Simulation"], "summary": "Interactive Operating Systems simulator in JavaScript visualizing CPU scheduling algorithms (Round Robin, SJF, FCFS, Priority) and memory paging.", "problem": "Operating system kernel concepts like context switching, turnaround time, and page faults are difficult to grasp from static tables.", "idea": "Build a browser-based OS Simulator that animates Gantt charts, ready queues, and page replacement frames tick by tick.", "features": ["Live Gantt chart animation for FCFS, SJF, Priority, and Round Robin", "Automatic calculation of Waiting Time, Turnaround Time, and CPU Utilization", "Virtual memory page fault visualizer (FIFO & LRU paging)", "Interactive process creation with custom burst and arrival times"]}, {"slug": "lexical-analyzer-cpp", "title": "Lexical Analyzer — C++ Compiler Scanner", "category": "C++", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Source code scanner & token stream parser", "image": "images/lexical-analyzer.jpeg", "url": "https://github.com/UzairBaig991/Lexical-Analyzer", "repoUrl": "https://github.com/UzairBaig991/Lexical-Analyzer", "role": "Solo Systems C++ Developer", "tags": ["C++", "Compiler Construction", "Automata / DFA", "Lexical Analysis"], "summary": "C++ Lexical Analyzer implementing deterministic finite automata (DFA) to scan source code into classified token streams and symbol tables.", "problem": "The first phase of any compiler must reliably strip comments/whitespace, recognize keywords, identifiers, literals, and operators, and flag lexical errors.", "idea": "Build a fast, zero-dependency C++ lexical scanner that outputs categorized lexemes, line/column diagnostics, and symbol table entries.", "features": ["DFA-driven character stream scanner written in modern C++", "Classifies keywords, identifiers, numeric/string literals, operators, and delimiters", "Generates a structured Symbol Table with line and column tracking", "Detects and reports invalid lexemes and unterminated tokens"]}, {"slug": "voice-assistant-web", "title": "Browser AI Voice Assistant", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Web Speech API voice command assistant", "image": "images/voice-assistant.jpeg", "url": "https://github.com/UzairBaig991/Web-Programming-LabTask-VoiceAssistant", "repoUrl": "https://github.com/UzairBaig991/Web-Programming-LabTask-VoiceAssistant", "role": "Solo Frontend Developer", "tags": ["JavaScript", "Web Speech API", "Voice UI", "HTML5"], "summary": "Interactive browser voice assistant using the Web Speech API for real-time speech-to-text command recognition and spoken audio responses.", "problem": "Hands-free web navigation requires accurate browser speech recognition paired with natural speech synthesis feedback.", "idea": "Combine Web Speech Recognition and Speech Synthesis APIs with an animated audio waveform UI in JavaScript.", "features": ["Real-time speech-to-text transcription in the browser", "Intent parsing for time queries, web searches, and navigation commands", "Spoken voice responses via SpeechSynthesis API", "Reactive audio wave visualizer during active listening"]}, {"slug": "cadence-web-suite", "title": "Cadence — Interactive Web UI Suite", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Modern responsive web interface & workflow", "image": "images/cadence-web.jpeg", "url": "https://github.com/UzairBaig991/Web-Programming-lab-Task-Cadence", "repoUrl": "https://github.com/UzairBaig991/Web-Programming-lab-Task-Cadence", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Responsive Design"], "summary": "Modern responsive web interface crafted with semantic HTML5, custom CSS Grid layouts, and interactive JavaScript components.", "problem": "Crafting polished web interfaces without heavy frameworks requires mastery of modern CSS layout primitives and clean DOM scripting.", "idea": "Design and build Cadence as a showcase of clean typography, fluid CSS Grid responsiveness, and smooth micro-interactions.", "features": ["Fluid responsive layout built with CSS Grid and Flexbox", "Interactive tabbed panels and dynamic DOM state updates", "Accessible semantic HTML5 structure", "Zero external framework overhead"]}, {"slug": "artificial-intelligence-lab", "title": "Artificial Intelligence Lab Suite", "category": "Python", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Search agents, heuristics & AI algorithms", "image": "images/ai-lab.jpeg", "url": "https://github.com/UzairBaig991/Artificial-Intelligence-Lab", "repoUrl": "https://github.com/UzairBaig991/Artificial-Intelligence-Lab", "role": "Solo Python & AI Developer", "tags": ["Python", "Artificial Intelligence", "A* Search", "Heuristic Agents"], "summary": "Comprehensive Python repository of Artificial Intelligence algorithms including uninformed/informed search (BFS, DFS, A*), heuristics, and intelligent agents.", "problem": "Mastering foundational AI requires implementing search trees, heuristic evaluation functions, and adversarial game agents from scratch.", "idea": "Build a clean, well-documented collection of Python AI implementations covering state-space search and agent decision-making.", "features": ["Uninformed and informed search algorithms (BFS, DFS, UCS, Greedy, A*)", "Adversarial search and heuristic evaluation experiments in Python", "Knowledge representation and rule-based agent tasks", "Developed for BS Software Engineering Artificial Intelligence coursework"]}, {"slug": "hci-computer-graphics", "title": "HCI & Computer Graphics Showcase", "category": "HTML/JS", "group": "Core CS", "year": "2025", "stage": "Completed", "highlight": "Interactive human-computer interface & graphics", "image": "images/hci-graphics.jpeg", "url": "https://github.com/UzairBaig991/HCI-And-ComputerGraphics", "repoUrl": "https://github.com/UzairBaig991/HCI-And-ComputerGraphics", "role": "Solo Developer", "tags": ["HTML5 Canvas", "Computer Graphics", "HCI Design", "JavaScript"], "summary": "Interactive explorations in Human-Computer Interaction (HCI) and 2D/3D browser Computer Graphics using HTML5, CSS3, and JavaScript.", "problem": "Bridging visual rendering algorithms with ergonomic user interface design requires applying both computer graphics math and HCI usability heuristics.", "idea": "Combine interactive geometric rendering experiments with user-centered interface prototypes.", "features": ["Interactive 2D/3D vector and canvas graphics rendering", "Usability-focused UI prototypes following Nielsen and Fitts's Law principles", "Smooth visual feedback and color contrast ergonomics", "Built for HCI & Computer Graphics coursework"]}, {"slug": "dsa-final-project-cpp", "title": "DSA Final Project — Advanced C++ Structures", "category": "DSA", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Collaborative C++ trees, graphs & hashing suite", "image": "images/dsa-final-project.jpeg", "url": "https://github.com/UzairBaig991/DSA-Final-Project-Collaboration", "repoUrl": "https://github.com/UzairBaig991/DSA-Final-Project-Collaboration", "role": "Core C++ & Algorithm Developer", "tags": ["C++", "DSA", "Trees & Graphs", "Hash Tables"], "summary": "Collaborative Data Structures & Algorithms capstone project in C++ implementing balanced trees, shortest-path graph algorithms, and hash tables.", "problem": "High-performance data indexing and routing require combining logarithmic tree lookups, O(1) hashing, and weighted graph traversal.", "idea": "Collaborate via Git/GitHub to engineer a unified C++ data structures application benchmarked for time and memory efficiency.", "features": ["Custom C++ implementations of Trees, Graphs, Queues, Stacks, and Hash Maps", "Shortest-path and sorting algorithms optimized for large datasets", "Collaborative Git branching and pull-request workflow", "Built for Data Structures & Algorithms final evaluation"]}, {"slug": "prescripto-doctor-appointment", "title": "Prescripto — Doctor Appointment", "category": "Node.js", "group": "Web", "year": "2025", "stage": "Completed", "highlight": "Patient & schedule management", "image": "images/doctor-appointment.jpeg", "url": "https://github.com/UzairBaig991/Prescripto", "repoUrl": "https://github.com/UzairBaig991/Prescripto", "role": "Group Project Lead / Developer", "tags": ["Node.js", "JavaScript", "Healthcare", "Scheduling"], "summary": "Complete doctor appointment management system with slot scheduling, patient records, and appointment tracking.", "problem": "Clinics and patients need a reliable system to coordinate doctor availability, bookings, and visit tracking without double-booking.", "idea": "Build a structured appointment scheduling and patient management system powered by Node.js.", "features": ["Doctor slot scheduling and availability management", "Patient registration and medical appointment history", "Status tracking for booked, completed, and cancelled visits", "Built collaboratively using Git & GitHub workflows"]}, {"slug": "medicare-pharmacy-app", "title": "MediCare — Pharmacy Android App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Location-aware pharmacy mobile app", "image": "images/pharmacy-app.jpeg", "url": "https://github.com/UzairBaig991/MediCare-", "repoUrl": "https://github.com/UzairBaig991/MediCare-", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "Location Services", "Healthcare"], "summary": "Interactive Android pharmacy application built in Kotlin featuring medicine lookup, location-based services, and user content.", "problem": "Patients need fast mobile access to pharmacy catalogs and location-aware healthcare services.", "idea": "Develop a native Kotlin Android application connecting users with pharmacy inventory and location features.", "features": ["Medicine catalog browsing and instant search", "Location-based pharmacy lookup and details", "Accessible mobile UI engineered in Kotlin", "Built during Android App Development specialization"]}, {"slug": "crypto-currency-android", "title": "Crypto Currency Tracker", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Live crypto prices & portfolio", "image": "images/crypto-currency.jpeg", "url": "https://github.com/UzairBaig991/Crypto-Currency", "repoUrl": "https://github.com/UzairBaig991/Crypto-Currency", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "Real-Time Data", "FinTech"], "summary": "Interactive cryptocurrency Android app in Kotlin with real-time price tracking and portfolio management features.", "problem": "Crypto investors need a fast mobile dashboard to monitor live market prices and track portfolio allocation.", "idea": "Build a native Kotlin Android app with real-time coin metrics and portfolio tracking.", "features": ["Real-time cryptocurrency price monitoring and market trends", "Personal portfolio tracking and holding summaries", "High-contrast financial UI for Android", "Native Kotlin implementation"]}, {"slug": "quiz-android-app", "title": "Quiz Android App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Adaptive quizzes & progress tracking", "image": "images/quiz-app.jpeg", "url": "https://github.com/UzairBaig991/Quiz-Android-App", "repoUrl": "https://github.com/UzairBaig991/Quiz-Android-App", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "EdTech", "State Management"], "summary": "Interactive quiz application for Android with personalized question recommendations and user progress tracking.", "problem": "Students retain more knowledge when quizzes provide instant feedback, score analytics, and tailored question sets.", "idea": "Create a native Kotlin quiz app with adaptive question flows and progress tracking.", "features": ["Interactive multiple-choice quiz engine on Android", "Personalized question recommendations based on performance", "User score history and progress tracking", "Smooth native Android transitions"]}, {"slug": "invoice-maker-mobile", "title": "Invoice Maker Mobile App", "category": "React Native", "group": "Mobile", "year": "2026", "stage": "Live", "highlight": "Mobile-first invoice generator", "image": "images/invoice-maker.jpeg", "url": "https://comfy-dusk-ca6f8c.netlify.app/", "repoUrl": "https://github.com/UzairBaig991", "role": "Solo Mobile Developer", "tags": ["React Native", "JavaScript", "Mobile", "FinTech"], "summary": "Cross-platform mobile invoice creation and management application built with React Native.", "problem": "Freelancers and mobile business owners need to create and share client invoices directly from their smartphones.", "idea": "Build a lightweight React Native app for creating, previewing, and managing invoices on the go.", "features": ["Mobile-friendly form for itemized invoice creation", "Automatic tax, discount, and subtotal calculations", "Invoice history and status management", "Live interactive preview deployed on Netlify"]}, {"slug": "type-forge-typing-app", "title": "Type Forge — Typing App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Live WPM & accuracy trainer", "image": "images/Typing-aaplication.jpeg", "url": "https://uzairbaig991.github.io/Type-Forge/", "repoUrl": "https://github.com/UzairBaig991/Type-Forge", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "EdTech"], "summary": "Interactive typing application designed to help beginners and developers improve their typing speed (WPM) and accuracy.", "problem": "Improving keyboard speed and accuracy requires real-time character validation and live WPM telemetry.", "idea": "Build a browser-based typing trainer with live keystroke highlighting, timer modes, and accuracy scoring.", "features": ["Real-time character-by-character accuracy highlighting", "Live Words Per Minute (WPM) and error rate calculation", "Practice passages tailored for beginners and programmers", "Live web app hosted on GitHub Pages"]}, {"slug": "movie-recommendation-system", "title": "Movie Recommendation System", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Personalized movie discovery", "image": "images/movie-recommendation.jpeg", "url": "https://github.com/UzairBaig991/Movie-Recommendation-System", "repoUrl": "https://github.com/UzairBaig991/Movie-Recommendation-System", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Recommendation Engine", "Web"], "summary": "Interactive movie recommendation system in Node.js with personalized suggestions and user reviews.", "problem": "Viewers spend too much time browsing huge catalogs without tailored movie recommendations.", "idea": "Create a Node.js web platform that surfaces personalized movie suggestions alongside user ratings and reviews.", "features": ["Personalized movie suggestions based on genres and user preferences", "User review and rating submission system", "Rich movie detail cards and instant search", "Node.js backend routing and data handling"]}, {"slug": "syntecxhub-ecommerce-store", "title": "Syntecxhub E-Commerce Store", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Two-sided buyer & seller marketplace", "image": "images/e-commerce-store.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-E-commerce-store", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-E-commerce-store", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "E-Commerce", "Full-Stack"], "summary": "Full-featured Node.js e-commerce store where users can list products for sale and purchase items across categories.", "problem": "Online marketplaces require both seller inventory listing workflows and smooth buyer cart/checkout experiences.", "idea": "Engineer a Node.js e-commerce platform supporting product listings, catalog discovery, and shopping cart checkout.", "features": ["Product listing and inventory management for sellers", "Buyer storefront with search and category filtering", "Shopping cart and order processing", "Built with Node.js and modern web standards"]}, {"slug": "weather-app-react", "title": "Weather Forecast App", "category": "React.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Real-time weather & forecasts", "image": "images/weather-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Weather-App", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Weather-App", "role": "Solo Frontend Developer", "tags": ["React.js", "Weather API", "JavaScript", "Frontend"], "summary": "React.js weather application providing live current conditions, temperature metrics, and multi-day forecasts.", "problem": "Users want an instant, clutter-free dashboard of current weather conditions and upcoming forecasts for any city worldwide.", "idea": "Build a fast React.js weather application powered by live meteorological API data.", "features": ["Global city search with instant weather lookup", "Current temperature, humidity, and wind speed telemetry", "Forecast overview with dynamic weather state icons", "Component-driven React.js architecture"]}, {"slug": "notes-app-react", "title": "React Notes App", "category": "React.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Fast note capture & organization", "image": "images/notes-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Notes-App", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Notes-App", "role": "Solo Frontend Developer", "tags": ["React.js", "JavaScript", "CRUD", "Productivity"], "summary": "Clean React.js notes application with instant create, edit, search, and delete functionality.", "problem": "Capturing and organizing notes in the browser should be instantaneous without page reloads.", "idea": "Create a responsive React.js single-page notes manager with stateful CRUD operations.", "features": ["Create, edit, and delete notes with zero latency", "Responsive card grid layout", "Persistent state management in React.js", "Distraction-free writing interface"]}, {"slug": "user-management-system", "title": "User Management System", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Admin CRUD directory & roles", "image": "images/user-management-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-User-Management-System", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-User-Management-System", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "CRUD", "Admin Panel"], "summary": "Node.js user management application with full create, view, edit, and delete functionality for user directories.", "problem": "Web platforms need a reliable administrative interface to manage user accounts, contact records, and roles.", "idea": "Build a clean Node.js CRUD application for managing user profiles and directory records.", "features": ["Full CRUD operations (Create, Read, Update, Delete) for user accounts", "Structured directory table with quick actions", "Form validation and clean REST routing", "Powered by Node.js"]}, {"slug": "task-management-app", "title": "Task Management App", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Workflow & task tracker", "image": "images/task-manager.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Task-Manager", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Task-Manager", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Productivity", "CRUD"], "summary": "Node.js task management application with create, edit, status toggle, and delete functionality.", "problem": "Keeping track of daily deliverables and priorities requires a structured, distraction-free task board.", "idea": "Develop a streamlined task manager in Node.js to organize, update, and complete tasks efficiently.", "features": ["Create, update, and remove tasks seamlessly", "Track completion status and priorities", "Clean productivity-focused UI", "Node.js backend architecture"]}, {"slug": "camping-outdoor-planner", "title": "Camping & Outdoor Planner", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Location-based adventure planner", "image": "images/camping-app.jpeg", "url": "https://uzairbaig991.github.io/Camping-and-Outdoor-Adventure-Planner/", "repoUrl": "https://github.com/UzairBaig991/Camping-and-Outdoor-Adventure-Planner", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Travel"], "summary": "Interactive camping and outdoor adventure application with location-based features and trip planning tools.", "problem": "Outdoor enthusiasts need a single place to organize camping trips, gear checklists, and destination details.", "idea": "Create an interactive web planner for outdoor adventures and campsite organization.", "features": ["Interactive trip and campsite planning interface", "Location-based outdoor adventure discovery", "User-generated notes and gear checklists", "Live demo deployed on GitHub Pages"]}, {"slug": "recupaws-animal-charity", "title": "RecuPaws — Animal Charity Site", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Donation & volunteer platform", "image": "images/animal-charity.jpeg", "url": "https://uzairbaig991.github.io/RecuPaws/", "repoUrl": "https://github.com/UzairBaig991/RecuPaws", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Non-Profit UI"], "summary": "Interactive animal charity website featuring rescue stories, donation options, and volunteer registration.", "problem": "Animal rescue organizations need an empathetic, trustworthy web presence to drive adoptions, donations, and volunteer sign-ups.", "idea": "Design and build RecuPaws with clear calls-to-action for donors and community volunteers.", "features": ["Interactive donation and pet sponsorship flows", "Volunteer registration and rescue showcase", "Responsive layout across mobile and desktop", "Deployed live on GitHub Pages"]}, {"slug": "gym-website", "title": "Fitness & Gym Website", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Class schedules & trainer profiles", "image": "images/gym-website.jpeg", "url": "https://uzairbaig991.github.io/Gym-Website/", "repoUrl": "https://github.com/UzairBaig991/Gym-Website", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Landing Page"], "summary": "Complete interactive gym website showcasing fitness programs, class schedules, membership tiers, and trainer profiles.", "problem": "Fitness centers need an energetic web presence where prospective members can explore class timings and trainer credentials.", "idea": "Build a modern responsive gym web experience with interactive schedules and program breakdowns.", "features": ["Interactive weekly class schedule", "Trainer profiles and fitness program showcase", "Membership inquiry and responsive mobile layout", "Live on GitHub Pages"]}, {"slug": "time-zone-converter", "title": "Time Zone Converter App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Global clock & instant conversion", "image": "images/time-zone.jpeg", "url": "https://uzairbaig991.github.io/Time-Zone-Converter/", "repoUrl": "https://github.com/UzairBaig991/Time-Zone-Converter", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Utility"], "summary": "Interactive time zone converter app displaying live world clocks and instant cross-timezone conversion.", "problem": "Distributed teams and students collaborating internationally constantly need to convert times across time zones.", "idea": "Build a clean browser utility for comparing live global times and converting hours instantly.", "features": ["Instant time conversion across global time zones", "Live current time display for selected regions", "Responsive, zero-dependency JavaScript implementation", "Live on GitHub Pages"]}, {"slug": "expense-tracker-web", "title": "Expense Tracker App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Personal budget & spend ledger", "image": "images/expense-tracker.jpeg", "url": "https://uzairbaig991.github.io/Syntecxhub-Expense-Tracker/", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Expense-Tracker", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "FinTech"], "summary": "Interactive expense tracking web application with add, delete, category breakdown, and balance summary features.", "problem": "Tracking daily expenses manually is tedious without an immediate visual summary of income versus spending.", "idea": "Build an intuitive browser-based expense ledger that updates totals and history in real time.", "features": ["Add and categorize expenses with instant balance updates", "Delete and review historical transactions", "Clean financial summary cards", "Hosted live on GitHub Pages"]}, {"slug": "music-playlist-web", "title": "Music Playlist Web Player", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Interactive browser audio playlist", "image": "images/music-Playlist.jpeg", "url": "https://uzairbaig991.github.io/MUSIC-PLAYLIST/", "repoUrl": "https://github.com/UzairBaig991/MUSIC-PLAYLIST", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5 Audio", "CSS3", "Media"], "summary": "Interactive web music playlist with add, delete, search, and audio playback functionality.", "problem": "Managing and playing a custom queue of tracks in the browser requires smooth DOM and audio state synchronization.", "idea": "Create a sleek web music player supporting dynamic playlist search, track management, and playback controls.", "features": ["Play, pause, skip, and scrub audio tracks", "Add, delete, and search songs in the active playlist", "Responsive player interface", "Live on GitHub Pages"]}, {"slug": "simple-todo-web", "title": "Simple To-Do Web App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Minimalist daily task checklist", "image": "images/simple-to-do.jpeg", "url": "https://uzairbaig991.github.io/Simple-To-Do-App/", "repoUrl": "https://github.com/UzairBaig991/Simple-To-Do-App", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Productivity"], "summary": "Interactive browser to-do application with task creation, completion toggling, and tracking.", "problem": "Users often want a fast, zero-setup checklist right in their browser to track daily tasks.", "idea": "Build a minimalist HTML/CSS/JS to-do app with instant keyboard-friendly task entry.", "features": ["Quick task addition and completion toggling", "Clean minimalist task list UI", "Lightweight zero-dependency JavaScript", "Live on GitHub Pages"]}, {"slug": "todo-list-nodejs", "title": "Node.js To-Do List App", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Full-stack task persistence", "image": "images/Simple To-do App.jpeg", "url": "https://github.com/UzairBaig991/To-Do-App", "repoUrl": "https://github.com/UzairBaig991/To-Do-App", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "HTML/CSS", "CRUD"], "summary": "Interactive full-stack to-do list application powered by Node.js with task management and tracking.", "problem": "Persisting task lists on a backend server demonstrates full-stack request/response handling and state management.", "idea": "Combine a clean HTML/CSS/JS frontend with a Node.js backend for persistent task management.", "features": ["Server-backed task creation, updates, and deletion", "Interactive completion tracking", "Clean full-stack Node.js architecture", "Source code available on GitHub"]}, {"slug": "guess-the-number-game", "title": "Guess the Number Game", "category": "HTML/JS", "group": "Web", "year": "2024", "stage": "Completed", "highlight": "Interactive logic game & scoring", "image": "images/guess-the-number.jpeg", "url": "https://github.com/UzairBaig991/AnalysisofAlgorithmSE/blob/main/SemesterProject.html", "repoUrl": "https://github.com/UzairBaig991/AnalysisofAlgorithmSE", "role": "Solo Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Game Logic"], "summary": "Interactive number guessing game built with HTML, CSS, and JavaScript featuring dynamic hints and score tracking.", "problem": "Creating engaging browser games requires responsive state feedback, attempt counters, and replayability.", "idea": "Design an interactive number guessing game with binary-search-inspired high/low hints and score tracking.", "features": ["Dynamic high/low hint feedback on every guess", "Attempt counter and high-score tracking", "Instant game reset and replay flow", "Built for Analysis of Algorithms coursework"]}, {"slug": "restaurant-system-assembly", "title": "Restaurant Management System", "category": "Assembly", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "x86 Assembly low-level system", "image": "images/restaurant-system.jpeg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/3rd-Semester-COAL-Restaurant-System.asm", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Systems Developer", "tags": ["Assembly (x86)", "COAL", "Low-Level", "Control Flow"], "summary": "Complete console restaurant management system in Assembly language with time-based menus, order taking, and billing inquiry.", "problem": "Building multi-menu ordering and billing logic directly in Assembly language tests mastery of CPU registers, memory segments, and conditional branching.", "idea": "Implement a complete restaurant ordering and billing system in x86 Assembly for Computer Organization & Assembly Language (COAL).", "features": ["Time-based menu selection (breakfast, lunch, dinner)", "Interactive order placement and register-based arithmetic", "Low-level interrupt I/O and billing summary routines", "Deepened mastery of CPU control flow and memory layout"]}, {"slug": "banking-system-python", "title": "Banking System", "category": "Python", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Core banking ledger & transactions", "image": "images/banking-system.jpg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/3rd-Semester-SE-Banking-System.py", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Developer", "tags": ["Python", "File Handling", "OOP", "Console App"], "summary": "Complete console banking application in Python supporting account creation, deposits, withdrawals, and balance inquiries.", "problem": "Financial transaction systems must strictly validate balances, prevent overdrafts, and maintain accurate customer ledgers.", "idea": "Build a Python banking application simulating real-world account creation and transaction workflows.", "features": ["Account creation and customer record management", "Deposit and withdrawal processing with balance validation", "Instant balance inquiry and transaction summaries", "Clean modular Python implementation"]}, {"slug": "music-playlist-cpp", "title": "Music Playlist Manager (C++ OOP)", "category": "C++", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Object-oriented audio library", "image": "images/music-playlist.png", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo C++ Developer", "tags": ["C++", "OOP", "Data Structures", "Classes"], "summary": "Object-oriented C++ playlist management system with add, delete, search, and playback simulation.", "problem": "Managing dynamic collections of songs cleanly requires solid encapsulation, classes, and linked data structures.", "idea": "Apply C++ Object-Oriented Programming principles to build a full-featured console playlist manager.", "features": ["Architected with C++ classes, encapsulation, and inheritance", "Add, remove, and search tracks across playlists", "Simulated playback and queue navigation", "Core Object-Oriented Programming milestone project"]}, {"slug": "employee-manager-cpp", "title": "Employee Manager System", "category": "C++", "group": "Core CS", "year": "2023", "stage": "Completed", "highlight": "First C++ CRUD & file system", "image": "images/employee-manager.jpg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/1st-Semester-Employee-System.cpp", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo C++ Developer", "tags": ["C++", "CRUD", "File I/O", "Programming Fundamentals"], "summary": "Console application in C++ with full CRUD operations and file handling for managing employee records.", "problem": "Organizations need structured record systems to add, search, update, and remove employee data persistently.", "idea": "Build a complete C++ console CRUD application using file streams during 1st-semester Programming Fundamentals.", "features": ["Create, read, update, and delete employee records", "Persistent file storage using C++ fstream", "Fast ID lookup and record filtering", "Foundation project in C++ systems programming"]}];
+const PROJECTS = [{"slug": "astraledger", "title": "Astraledger", "category": "Node.js", "group": "Web", "year": "2025–26", "stage": "Live", "highlight": "GST & billing invoice suite", "image": "images/astraledger.jpeg", "url": "https://github.com/UzairBaig991?tab=repositories", "repoUrl": "https://github.com/UzairBaig991?tab=repositories", "role": "Founder & Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Web App", "GST Billing", "CRUD"], "summary": "Web-based invoice management system enabling shop owners to manage invoices and generate GST, service, and non-GST bills.", "problem": "Small business and shop owners frequently struggle with complex accounting software when they simply need to generate accurate GST, service, and non-GST bills and track customer invoices.", "idea": "Engineer a streamlined, fast web-based invoice management platform tailored to real-world shop billing workflows.", "features": ["Generate GST, non-GST, and service invoices in under a minute", "Interactive billing dashboard designed for shop owners", "Customer and invoice ledger with full CRUD operations", "Print-ready and shareable invoice formatting"]}, {"slug": "enterprise-flow-erp", "title": "Enterprise Flow ERP", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Enterprise-level workflow ERP", "image": "images/ERP-System.jpeg", "url": "https://github.com/UzairBaig991/Enterprise-Flow-ERP", "repoUrl": "https://github.com/UzairBaig991/Enterprise-Flow-ERP", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Enterprise", "ERP", "REST API"], "summary": "Complete interactive enterprise-level ERP system allowing organizations to manage core business tasks, resources, and operations seamlessly.", "problem": "Enterprise resource planning suites are often prohibitively expensive and fragmented for growing teams.", "idea": "Provide an integrated, zero-cost interactive ERP platform where users can execute tasks, monitor workflows, and manage operations in one unified workspace.", "features": ["Centralized enterprise dashboard for operations and task tracking", "Modular workflow execution across business units", "Responsive web interface powered by a Node.js backend", "Real-time status tracking and resource allocation"]}, {"slug": "smart-clinic-management-system", "title": "Smart Clinic Management System", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Digital clinic queue, EHR & appointments", "image": "images/smart-clinic.jpeg", "url": "https://github.com/UzairBaig991/Smart-Clinic-Management-System", "repoUrl": "https://github.com/UzairBaig991/Smart-Clinic-Management-System", "role": "Solo Full-Stack Developer", "tags": ["JavaScript", "Healthcare", "Clinic Management", "Web App"], "summary": "Comprehensive digital clinic management system streamlining patient registration, appointment scheduling, OPD queues, and medical records.", "problem": "Local clinics often rely on paper registers that cause appointment clashes, lost patient history, and slow billing.", "idea": "Build a modern web-based Smart Clinic Management System unifying doctor scheduling, patient records, and clinic workflows.", "features": ["Patient registration and digital visit history (EHR)", "Smart doctor appointment booking and OPD queue tracking", "Prescription notes and clinic billing summary", "Clean, accessible JavaScript web interface"]}, {"slug": "uzair-mart", "title": "UzairMart — E-Commerce App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Native Android shopping experience", "image": "images/uzair-mart.jpeg", "url": "https://github.com/UzairBaig991/UzairMart", "repoUrl": "https://github.com/UzairBaig991/UzairMart", "role": "Solo Android Developer", "tags": ["Kotlin", "Android SDK", "Material UI", "E-Commerce"], "summary": "Complete interactive e-commerce Android application in Kotlin featuring product discovery, shopping cart management, and checkout flows.", "problem": "Mobile shoppers expect snappy native performance, intuitive cart management, and frictionless checkout on Android devices.", "idea": "Build a native Kotlin Android storefront with clean Material Design components and smooth cart state management.", "features": ["Product catalog browsing with category filters and rich item views", "Interactive shopping cart with live quantity and total calculation", "Streamlined multi-step mobile checkout workflow", "Engineered natively in Kotlin for Android"]}, {"slug": "recipe-finder-ai", "title": "Recipe Finder AI App", "category": "Flutter", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "AI-powered recipe generator", "image": "images/recipe-finder.jpeg", "url": "https://github.com/UzairBaig991/Recipe-Finder", "repoUrl": "https://github.com/UzairBaig991/Recipe-Finder", "role": "Solo Mobile Developer", "tags": ["Flutter", "Dart", "AI Integration", "Cross-Platform"], "summary": "Cross-platform Flutter Recipe Finder app where users can search dishes, save custom recipes, and use AI to generate new recipes on demand.", "problem": "Home cooks often want instant recipe ideas from the ingredients they have on hand alongside a personal cookbook.", "idea": "Combine custom recipe creation, smart search, and AI-powered recipe generation inside a single Flutter mobile app.", "features": ["AI-assisted recipe generation from ingredients and user prompts", "Fast recipe search with step-by-step preparation guides", "Create, edit, and organize personal recipes", "Fluid cross-platform animations built with Flutter & Dart"]}, {"slug": "connect-hub", "title": "ConnectHub Social Platform", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Full-stack social feed & reactions", "image": "images/connecthub.jpeg", "url": "https://github.com/UzairBaig991/Connect-Hub", "repoUrl": "https://github.com/UzairBaig991/Connect-Hub", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "React.js", "Tailwind CSS", "Full-Stack"], "summary": "Social media platform built with Node.js, React.js, and Tailwind CSS where users publish posts, interact, and react with likes and dislikes.", "problem": "Modern social feeds require responsive UI state updates and clean backend API synchronization for user interactions.", "idea": "Create a full-stack community platform using React.js, Tailwind CSS, and Node.js supporting posts, feeds, and instant reactions.", "features": ["Interactive community feed with post publishing", "Like and dislike reaction system with instant UI feedback", "Responsive component design styled with Tailwind CSS", "RESTful Node.js backend architecture"]}, {"slug": "stockwise-ai", "title": "StockWise AI — Stock & Market Predictor", "category": "Python", "group": "AI & FinTech", "year": "2026", "stage": "Completed", "highlight": "AI-driven market analytics & forecasting", "image": "images/stockwise-ai.jpeg", "url": "https://github.com/UzairBaig991/StockWise-AI", "repoUrl": "https://github.com/UzairBaig991/StockWise-AI", "role": "Solo AI & Python Developer", "tags": ["Python", "AI / ML", "Financial Analytics", "Forecasting"], "summary": "AI-powered stock analysis and market trend prediction platform built in Python using technical indicators and machine learning models.", "problem": "Retail traders struggle to synthesize historical price action, momentum indicators, and trend signals quickly.", "idea": "Engineer an AI-driven market intelligence engine in Python that evaluates multi-horizon stock trends and confidence scores.", "features": ["Time-series trend forecasting and momentum signal scoring", "Automated technical indicator pipeline (RSI, MACD, EMA)", "Clean data visualization and predictive confidence metrics", "Modular Python machine learning architecture"]}, {"slug": "autoflow-automation", "title": "AutoFlow — Workflow Automation Engine", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Visual pipeline & task automation", "image": "images/autoflow.jpeg", "url": "https://github.com/UzairBaig991/AutoFlow", "repoUrl": "https://github.com/UzairBaig991/AutoFlow", "role": "Solo Full-Stack Developer", "tags": ["TypeScript", "React.js", "Workflow Engine", "Automation"], "summary": "TypeScript workflow automation platform for designing, connecting, and executing multi-step digital pipelines and automated tasks.", "problem": "Repetitive development and business tasks waste hours when triggers and actions are not connected in a unified pipeline.", "idea": "Build a strongly-typed workflow automation engine in TypeScript where triggers, conditions, and actions execute reliably.", "features": ["Node-based workflow pipeline builder and execution engine", "Event-driven triggers with retry and error-handling logic", "End-to-end TypeScript type safety across pipeline steps", "Real-time execution logs and latency telemetry"]}, {"slug": "pharmacare-portal", "title": "PharmaCare — Digital Pharmacy Platform", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Live Vercel healthcare & medicine portal", "image": "images/pharmacare-web.jpeg", "url": "https://pharmacare-woad.vercel.app", "repoUrl": "https://github.com/UzairBaig991/pharmacare", "role": "Solo Full-Stack Developer", "tags": ["JavaScript", "Web App", "Healthcare", "Vercel Live"], "summary": "Live web-based digital pharmacy and healthcare portal deployed on Vercel for browsing medicines, healthcare products, and prescriptions.", "problem": "Patients need a fast, accessible web portal to browse verified medicines, check availability, and order healthcare essentials online.", "idea": "Build and deploy PharmaCare as a responsive modern web application on Vercel with instant search and cart flows.", "features": ["Live production deployment on Vercel (pharmacare-woad.vercel.app)", "Interactive medicine catalog with category filtering and search", "Streamlined prescription and healthcare cart workflow", "Responsive healthcare UI across desktop and mobile browsers"]}, {"slug": "royalludo-game", "title": "RoyalLudo — Multiplayer Board Game", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Interactive 4-player turn & dice engine", "image": "images/royalludo.jpeg", "url": "https://github.com/UzairBaig991/RoyalLudo", "repoUrl": "https://github.com/UzairBaig991/RoyalLudo", "role": "Solo Game & Frontend Developer", "tags": ["TypeScript", "Game Engine", "State Machine", "Interactive UI"], "summary": "Full-featured 4-player Ludo board game engineered in TypeScript with deterministic finite-state turn logic, dice physics, and token collision rules.", "problem": "Recreating classic 4-player Ludo in the browser requires strict state-machine validation for safe zones, captures, bonus rolls, and home paths.", "idea": "Architect a clean TypeScript game engine for RoyalLudo with smooth token movement animations and rule enforcement.", "features": ["Complete 4-player Ludo ruleset including safe stars, captures, and extra turns", "Deterministic TypeScript state machine managing turns and valid moves", "Animated dice rolling and token path stepping", "Responsive royal-themed board graphics"]}, {"slug": "ludoverse-arena", "title": "LudoVerse — Modern Ludo Arena", "category": "TypeScript", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Real-time match arena & board physics", "image": "images/ludoverse.jpeg", "url": "https://github.com/UzairBaig991/LudoVerse", "repoUrl": "https://github.com/UzairBaig991/LudoVerse", "role": "Solo TypeScript Developer", "tags": ["TypeScript", "React", "Multiplayer UI", "Game Logic"], "summary": "Next-generation LudoVerse match platform built with TypeScript featuring arena lobbies, customizable match timers, and vector board rendering.", "problem": "Casual board game players want a fast, modern arena UI with customizable match modes (2P/4P) and instant turn feedback.", "idea": "Build LudoVerse in TypeScript with modular board rendering, turn timers, and interactive player HUDs.", "features": ["2-Player and 4-Player arena match modes with turn countdown timers", "Crisp vector board grid and smooth token transitions", "Strongly-typed game action dispatcher in TypeScript", "Interactive scoreboard and match summary screen"]}, {"slug": "ecoswap-flutter", "title": "EcoSwap — Sustainable Item Exchange App", "category": "Flutter", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Eco-friendly peer-to-peer swap marketplace", "image": "images/ecoswap.jpeg", "url": "https://github.com/UzairBaig991/EcoSwap-MAD-Project", "repoUrl": "https://github.com/UzairBaig991/EcoSwap-MAD-Project", "role": "Solo Flutter Developer", "tags": ["Flutter", "Dart", "Mobile App", "Sustainability"], "summary": "Cross-platform Flutter mobile application enabling users to swap pre-loved items sustainably instead of discarding them.", "problem": "Consumer waste grows when reusable electronics, books, and household items are thrown away instead of exchanged locally.", "idea": "Build EcoSwap for Mobile Application Development (MAD) using Flutter and Dart so users can list items and propose cashless swaps.", "features": ["Item listing feed with eco-categories and condition badges", "Peer-to-peer swap proposal and matching workflow", "Cross-platform iOS and Android UI built with Flutter & Dart", "Clean green-tech aesthetic promoting circular economy habits"]}, {"slug": "maze-solver", "title": "Maze Solver (DFS & BFS)", "category": "DSA", "group": "Core CS", "year": "2025", "stage": "Completed", "highlight": "Visual graph pathfinding engine", "image": "images/maze-solver.png", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Algorithm Developer", "tags": ["Python", "DSA", "DFS", "BFS", "Graph Algorithms"], "summary": "Visual maze solver using Depth-First Search (DFS) and Breadth-First Search (BFS) graph traversal algorithms in Python.", "problem": "Comparing shortest-path optimality (BFS) against deep branch exploration (DFS) is far clearer when visualized step by step on a grid graph.", "idea": "Implement an interactive visual maze solver in Python that animates DFS and BFS graph traversal side by side.", "features": ["Visual comparison of Depth-First Search (stack) and Breadth-First Search (queue)", "Real-time rendering of visited cells, frontier nodes, and shortest path", "Demonstrates time and space complexity trade-offs in graph theory", "Clean modular Python data structures"]}, {"slug": "pdfforge-toolkit", "title": "PDFForge — Document & PDF Toolkit", "category": "PHP", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Server-side PDF generation & processing", "image": "images/pdfforge.jpeg", "url": "https://github.com/UzairBaig991/PDFForge", "repoUrl": "https://github.com/UzairBaig991/PDFForge", "role": "Solo Backend & PHP Developer", "tags": ["PHP", "Document Processing", "PDF Engine", "Web Utility"], "summary": "PHP web toolkit for generating, formatting, watermarking, and exporting dynamic PDF documents on the server.", "problem": "Businesses and students frequently need a fast web utility to generate structured PDF reports and transform document templates.", "idea": "Engineer PDFForge in PHP to handle server-side document templating, watermarking, and instant PDF streaming.", "features": ["Dynamic HTML/template-to-PDF generation in PHP", "Custom watermarking, metadata stamping, and page formatting", "Fast server-side streaming for instant browser downloads", "Clean web dashboard for document upload and export"]}, {"slug": "os-simulator-kernel", "title": "OS Simulator — CPU & Memory Visualizer", "category": "HTML/JS", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Interactive CPU scheduling & paging simulator", "image": "images/os-simulator.jpeg", "url": "https://github.com/UzairBaig991/OS-Simulator", "repoUrl": "https://github.com/UzairBaig991/OS-Simulator", "role": "Solo Systems & JS Developer", "tags": ["JavaScript", "Operating Systems", "CPU Scheduling", "Simulation"], "summary": "Interactive Operating Systems simulator in JavaScript visualizing CPU scheduling algorithms (Round Robin, SJF, FCFS, Priority) and memory paging.", "problem": "Operating system kernel concepts like context switching, turnaround time, and page faults are difficult to grasp from static tables.", "idea": "Build a browser-based OS Simulator that animates Gantt charts, ready queues, and page replacement frames tick by tick.", "features": ["Live Gantt chart animation for FCFS, SJF, Priority, and Round Robin", "Automatic calculation of Waiting Time, Turnaround Time, and CPU Utilization", "Virtual memory page fault visualizer (FIFO & LRU paging)", "Interactive process creation with custom burst and arrival times"]}, {"slug": "lexical-analyzer-cpp", "title": "Lexical Analyzer — C++ Compiler Scanner", "category": "C++", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Source code scanner & token stream parser", "image": "images/lexical-analyzer.jpeg", "url": "https://github.com/UzairBaig991/Lexical-Analyzer", "repoUrl": "https://github.com/UzairBaig991/Lexical-Analyzer", "role": "Solo Systems C++ Developer", "tags": ["C++", "Compiler Construction", "Automata / DFA", "Lexical Analysis"], "summary": "C++ Lexical Analyzer implementing deterministic finite automata (DFA) to scan source code into classified token streams and symbol tables.", "problem": "The first phase of any compiler must reliably strip comments/whitespace, recognize keywords, identifiers, literals, and operators, and flag lexical errors.", "idea": "Build a fast, zero-dependency C++ lexical scanner that outputs categorized lexemes, line/column diagnostics, and symbol table entries.", "features": ["DFA-driven character stream scanner written in modern C++", "Classifies keywords, identifiers, numeric/string literals, operators, and delimiters", "Generates a structured Symbol Table with line and column tracking", "Detects and reports invalid lexemes and unterminated tokens"]}, {"slug": "voice-assistant-web", "title": "Browser AI Voice Assistant", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Web Speech API voice command assistant", "image": "images/voice-assistant.jpeg", "url": "https://github.com/UzairBaig991/Web-Programming-LabTask-VoiceAssistant", "repoUrl": "https://github.com/UzairBaig991/Web-Programming-LabTask-VoiceAssistant", "role": "Solo Frontend Developer", "tags": ["JavaScript", "Web Speech API", "Voice UI", "HTML5"], "summary": "Interactive browser voice assistant using the Web Speech API for real-time speech-to-text command recognition and spoken audio responses.", "problem": "Hands-free web navigation requires accurate browser speech recognition paired with natural speech synthesis feedback.", "idea": "Combine Web Speech Recognition and Speech Synthesis APIs with an animated audio waveform UI in JavaScript.", "features": ["Real-time speech-to-text transcription in the browser", "Intent parsing for time queries, web searches, and navigation commands", "Spoken voice responses via SpeechSynthesis API", "Reactive audio wave visualizer during active listening"]}, {"slug": "cadence-web-suite", "title": "Cadence — Interactive Web UI Suite", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Modern responsive web interface & workflow", "image": "images/cadence-web.jpeg", "url": "https://github.com/UzairBaig991/Web-Programming-lab-Task-Cadence", "repoUrl": "https://github.com/UzairBaig991/Web-Programming-lab-Task-Cadence", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Responsive Design"], "summary": "Modern responsive web interface crafted with semantic HTML5, custom CSS Grid layouts, and interactive JavaScript components.", "problem": "Crafting polished web interfaces without heavy frameworks requires mastery of modern CSS layout primitives and clean DOM scripting.", "idea": "Design and build Cadence as a showcase of clean typography, fluid CSS Grid responsiveness, and smooth micro-interactions.", "features": ["Fluid responsive layout built with CSS Grid and Flexbox", "Interactive tabbed panels and dynamic DOM state updates", "Accessible semantic HTML5 structure", "Zero external framework overhead"]}, {"slug": "artificial-intelligence-lab", "title": "Artificial Intelligence Lab Suite", "category": "Python", "group": "Core CS", "year": "2026", "stage": "Completed", "highlight": "Search agents, heuristics & AI algorithms", "image": "images/ai-lab.jpeg", "url": "https://github.com/UzairBaig991/Artificial-Intelligence-Lab", "repoUrl": "https://github.com/UzairBaig991/Artificial-Intelligence-Lab", "role": "Solo Python & AI Developer", "tags": ["Python", "Artificial Intelligence", "A* Search", "Heuristic Agents"], "summary": "Comprehensive Python repository of Artificial Intelligence algorithms including uninformed/informed search (BFS, DFS, A*), heuristics, and intelligent agents.", "problem": "Mastering foundational AI requires implementing search trees, heuristic evaluation functions, and adversarial game agents from scratch.", "idea": "Build a clean, well-documented collection of Python AI implementations covering state-space search and agent decision-making.", "features": ["Uninformed and informed search algorithms (BFS, DFS, UCS, Greedy, A*)", "Adversarial search and heuristic evaluation experiments in Python", "Knowledge representation and rule-based agent tasks", "Developed for BS Software Engineering Artificial Intelligence coursework"]}, {"slug": "hci-computer-graphics", "title": "HCI & Computer Graphics Showcase", "category": "HTML/JS", "group": "Core CS", "year": "2025", "stage": "Completed", "highlight": "Interactive human-computer interface & graphics", "image": "images/hci-graphics.jpeg", "url": "https://github.com/UzairBaig991/HCI-And-ComputerGraphics", "repoUrl": "https://github.com/UzairBaig991/HCI-And-ComputerGraphics", "role": "Solo Developer", "tags": ["HTML5 Canvas", "Computer Graphics", "HCI Design", "JavaScript"], "summary": "Interactive explorations in Human-Computer Interaction (HCI) and 2D/3D browser Computer Graphics using HTML5, CSS3, and JavaScript.", "problem": "Bridging visual rendering algorithms with ergonomic user interface design requires applying both computer graphics math and HCI usability heuristics.", "idea": "Combine interactive geometric rendering experiments with user-centered interface prototypes.", "features": ["Interactive 2D/3D vector and canvas graphics rendering", "Usability-focused UI prototypes following Nielsen and Fitts's Law principles", "Smooth visual feedback and color contrast ergonomics", "Built for HCI & Computer Graphics coursework"]}, {"slug": "dsa-final-project-cpp", "title": "DSA Final Project — Advanced C++ Structures", "category": "DSA", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Collaborative C++ trees, graphs & hashing suite", "image": "images/dsa-final-project.jpeg", "url": "https://github.com/UzairBaig991/DSA-Final-Project-Collaboration", "repoUrl": "https://github.com/UzairBaig991/DSA-Final-Project-Collaboration", "role": "Core C++ & Algorithm Developer", "tags": ["C++", "DSA", "Trees & Graphs", "Hash Tables"], "summary": "Collaborative Data Structures & Algorithms capstone project in C++ implementing balanced trees, shortest-path graph algorithms, and hash tables.", "problem": "High-performance data indexing and routing require combining logarithmic tree lookups, O(1) hashing, and weighted graph traversal.", "idea": "Collaborate via Git/GitHub to engineer a unified C++ data structures application benchmarked for time and memory efficiency.", "features": ["Custom C++ implementations of Trees, Graphs, Queues, Stacks, and Hash Maps", "Shortest-path and sorting algorithms optimized for large datasets", "Collaborative Git branching and pull-request workflow", "Built for Data Structures & Algorithms final evaluation"]}, {"slug": "prescripto-doctor-appointment", "title": "Prescripto — Doctor Appointment", "category": "Node.js", "group": "Web", "year": "2025", "stage": "Completed", "highlight": "Patient & schedule management", "image": "images/doctor-appointment.jpeg", "url": "https://github.com/UzairBaig991/Prescripto", "repoUrl": "https://github.com/UzairBaig991/Prescripto", "role": "Group Project Lead / Developer", "tags": ["Node.js", "JavaScript", "Healthcare", "Scheduling"], "summary": "Complete doctor appointment management system with slot scheduling, patient records, and appointment tracking.", "problem": "Clinics and patients need a reliable system to coordinate doctor availability, bookings, and visit tracking without double-booking.", "idea": "Build a structured appointment scheduling and patient management system powered by Node.js.", "features": ["Doctor slot scheduling and availability management", "Patient registration and medical appointment history", "Status tracking for booked, completed, and cancelled visits", "Built collaboratively using Git & GitHub workflows"]}, {"slug": "medicare-pharmacy-app", "title": "MediCare — Pharmacy Android App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Location-aware pharmacy mobile app", "image": "images/pharmacy-app.jpeg", "url": "https://github.com/UzairBaig991/MediCare-", "repoUrl": "https://github.com/UzairBaig991/MediCare-", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "Location Services", "Healthcare"], "summary": "Interactive Android pharmacy application built in Kotlin featuring medicine lookup, location-based services, and user content.", "problem": "Patients need fast mobile access to pharmacy catalogs and location-aware healthcare services.", "idea": "Develop a native Kotlin Android application connecting users with pharmacy inventory and location features.", "features": ["Medicine catalog browsing and instant search", "Location-based pharmacy lookup and details", "Accessible mobile UI engineered in Kotlin", "Built during Android App Development specialization"]}, {"slug": "crypto-currency-android", "title": "Crypto Currency Tracker", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Live crypto prices & portfolio", "image": "images/crypto-currency.jpeg", "url": "https://github.com/UzairBaig991/Crypto-Currency", "repoUrl": "https://github.com/UzairBaig991/Crypto-Currency", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "Real-Time Data", "FinTech"], "summary": "Interactive cryptocurrency Android app in Kotlin with real-time price tracking and portfolio management features.", "problem": "Crypto investors need a fast mobile dashboard to monitor live market prices and track portfolio allocation.", "idea": "Build a native Kotlin Android app with real-time coin metrics and portfolio tracking.", "features": ["Real-time cryptocurrency price monitoring and market trends", "Personal portfolio tracking and holding summaries", "High-contrast financial UI for Android", "Native Kotlin implementation"]}, {"slug": "quiz-android-app", "title": "Quiz Android App", "category": "Kotlin", "group": "Mobile", "year": "2026", "stage": "Completed", "highlight": "Adaptive quizzes & progress tracking", "image": "images/quiz-app.jpeg", "url": "https://github.com/UzairBaig991/Quiz-Android-App", "repoUrl": "https://github.com/UzairBaig991/Quiz-Android-App", "role": "Solo Android Developer", "tags": ["Kotlin", "Android", "EdTech", "State Management"], "summary": "Interactive quiz application for Android with personalized question recommendations and user progress tracking.", "problem": "Students retain more knowledge when quizzes provide instant feedback, score analytics, and tailored question sets.", "idea": "Create a native Kotlin quiz app with adaptive question flows and progress tracking.", "features": ["Interactive multiple-choice quiz engine on Android", "Personalized question recommendations based on performance", "User score history and progress tracking", "Smooth native Android transitions"]}, {"slug": "invoice-maker-mobile", "title": "Invoice Maker Mobile App", "category": "React Native", "group": "Mobile", "year": "2026", "stage": "Live", "highlight": "Mobile-first invoice generator", "image": "images/invoice-maker.jpeg", "url": "https://comfy-dusk-ca6f8c.netlify.app/", "repoUrl": "https://github.com/UzairBaig991", "role": "Solo Mobile Developer", "tags": ["React Native", "JavaScript", "Mobile", "FinTech"], "summary": "Cross-platform mobile invoice creation and management application built with React Native.", "problem": "Freelancers and mobile business owners need to create and share client invoices directly from their smartphones.", "idea": "Build a lightweight React Native app for creating, previewing, and managing invoices on the go.", "features": ["Mobile-friendly form for itemized invoice creation", "Automatic tax, discount, and subtotal calculations", "Invoice history and status management", "Live interactive preview deployed on Netlify"]}, {"slug": "type-forge-typing-app", "title": "Type Forge — Typing App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Live WPM & accuracy trainer", "image": "images/Typing-aaplication.jpeg", "url": "https://uzairbaig991.github.io/Type-Forge/", "repoUrl": "https://github.com/UzairBaig991/Type-Forge", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "EdTech"], "summary": "Interactive typing application designed to help beginners and developers improve their typing speed (WPM) and accuracy.", "problem": "Improving keyboard speed and accuracy requires real-time character validation and live WPM telemetry.", "idea": "Build a browser-based typing trainer with live keystroke highlighting, timer modes, and accuracy scoring.", "features": ["Real-time character-by-character accuracy highlighting", "Live Words Per Minute (WPM) and error rate calculation", "Practice passages tailored for beginners and programmers", "Live web app hosted on GitHub Pages"]}, {"slug": "movie-recommendation-system", "title": "Movie Recommendation System", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Personalized movie discovery", "image": "images/movie-recommendation.jpeg", "url": "https://github.com/UzairBaig991/Movie-Recommendation-System", "repoUrl": "https://github.com/UzairBaig991/Movie-Recommendation-System", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Recommendation Engine", "Web"], "summary": "Interactive movie recommendation system in Node.js with personalized suggestions and user reviews.", "problem": "Viewers spend too much time browsing huge catalogs without tailored movie recommendations.", "idea": "Create a Node.js web platform that surfaces personalized movie suggestions alongside user ratings and reviews.", "features": ["Personalized movie suggestions based on genres and user preferences", "User review and rating submission system", "Rich movie detail cards and instant search", "Node.js backend routing and data handling"]}, {"slug": "syntecxhub-ecommerce-store", "title": "Syntecxhub E-Commerce Store", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Two-sided buyer & seller marketplace", "image": "images/e-commerce-store.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-E-commerce-store", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-E-commerce-store", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "E-Commerce", "Full-Stack"], "summary": "Full-featured Node.js e-commerce store where users can list products for sale and purchase items across categories.", "problem": "Online marketplaces require both seller inventory listing workflows and smooth buyer cart/checkout experiences.", "idea": "Engineer a Node.js e-commerce platform supporting product listings, catalog discovery, and shopping cart checkout.", "features": ["Product listing and inventory management for sellers", "Buyer storefront with search and category filtering", "Shopping cart and order processing", "Built with Node.js and modern web standards"]}, {"slug": "weather-app-react", "title": "Weather Forecast App", "category": "React.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Real-time weather & forecasts", "image": "images/weather-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Weather-App", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Weather-App", "role": "Solo Frontend Developer", "tags": ["React.js", "Weather API", "JavaScript", "Frontend"], "summary": "React.js weather application providing live current conditions, temperature metrics, and multi-day forecasts.", "problem": "Users want an instant, clutter-free dashboard of current weather conditions and upcoming forecasts for any city worldwide.", "idea": "Build a fast React.js weather application powered by live meteorological API data.", "features": ["Global city search with instant weather lookup", "Current temperature, humidity, and wind speed telemetry", "Forecast overview with dynamic weather state icons", "Component-driven React.js architecture"]}, {"slug": "notes-app-react", "title": "React Notes App", "category": "React.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Fast note capture & organization", "image": "images/notes-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Notes-App", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Notes-App", "role": "Solo Frontend Developer", "tags": ["React.js", "JavaScript", "CRUD", "Productivity"], "summary": "Clean React.js notes application with instant create, edit, search, and delete functionality.", "problem": "Capturing and organizing notes in the browser should be instantaneous without page reloads.", "idea": "Create a responsive React.js single-page notes manager with stateful CRUD operations.", "features": ["Create, edit, and delete notes with zero latency", "Responsive card grid layout", "Persistent state management in React.js", "Distraction-free writing interface"]}, {"slug": "user-management-system", "title": "User Management System", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Admin CRUD directory & roles", "image": "images/user-management-app.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-User-Management-System", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-User-Management-System", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "CRUD", "Admin Panel"], "summary": "Node.js user management application with full create, view, edit, and delete functionality for user directories.", "problem": "Web platforms need a reliable administrative interface to manage user accounts, contact records, and roles.", "idea": "Build a clean Node.js CRUD application for managing user profiles and directory records.", "features": ["Full CRUD operations (Create, Read, Update, Delete) for user accounts", "Structured directory table with quick actions", "Form validation and clean REST routing", "Powered by Node.js"]}, {"slug": "task-management-app", "title": "Task Management App", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Workflow & task tracker", "image": "images/task-manager.jpeg", "url": "https://github.com/UzairBaig991/Syntecxhub-Task-Manager", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Task-Manager", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "Productivity", "CRUD"], "summary": "Node.js task management application with create, edit, status toggle, and delete functionality.", "problem": "Keeping track of daily deliverables and priorities requires a structured, distraction-free task board.", "idea": "Develop a streamlined task manager in Node.js to organize, update, and complete tasks efficiently.", "features": ["Create, update, and remove tasks seamlessly", "Track completion status and priorities", "Clean productivity-focused UI", "Node.js backend architecture"]}, {"slug": "camping-outdoor-planner", "title": "Camping & Outdoor Planner", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Location-based adventure planner", "image": "images/camping-app.jpeg", "url": "https://uzairbaig991.github.io/Camping-and-Outdoor-Adventure-Planner/", "repoUrl": "https://github.com/UzairBaig991/Camping-and-Outdoor-Adventure-Planner", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Travel"], "summary": "Interactive camping and outdoor adventure application with location-based features and trip planning tools.", "problem": "Outdoor enthusiasts need a single place to organize camping trips, gear checklists, and destination details.", "idea": "Create an interactive web planner for outdoor adventures and campsite organization.", "features": ["Interactive trip and campsite planning interface", "Location-based outdoor adventure discovery", "User-generated notes and gear checklists", "Live demo deployed on GitHub Pages"]}, {"slug": "recupaws-animal-charity", "title": "RecuPaws — Animal Charity Site", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Donation & volunteer platform", "image": "images/animal-charity.jpeg", "url": "https://uzairbaig991.github.io/RecuPaws/", "repoUrl": "https://github.com/UzairBaig991/RecuPaws", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Non-Profit UI"], "summary": "Interactive animal charity website featuring rescue stories, donation options, and volunteer registration.", "problem": "Animal rescue organizations need an empathetic, trustworthy web presence to drive adoptions, donations, and volunteer sign-ups.", "idea": "Design and build RecuPaws with clear calls-to-action for donors and community volunteers.", "features": ["Interactive donation and pet sponsorship flows", "Volunteer registration and rescue showcase", "Responsive layout across mobile and desktop", "Deployed live on GitHub Pages"]}, {"slug": "gym-website", "title": "Fitness & Gym Website", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Class schedules & trainer profiles", "image": "images/gym-website.jpeg", "url": "https://uzairbaig991.github.io/Gym-Website/", "repoUrl": "https://github.com/UzairBaig991/Gym-Website", "role": "Solo Frontend Developer", "tags": ["HTML5", "CSS3", "JavaScript", "Landing Page"], "summary": "Complete interactive gym website showcasing fitness programs, class schedules, membership tiers, and trainer profiles.", "problem": "Fitness centers need an energetic web presence where prospective members can explore class timings and trainer credentials.", "idea": "Build a modern responsive gym web experience with interactive schedules and program breakdowns.", "features": ["Interactive weekly class schedule", "Trainer profiles and fitness program showcase", "Membership inquiry and responsive mobile layout", "Live on GitHub Pages"]}, {"slug": "time-zone-converter", "title": "Time Zone Converter App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Global clock & instant conversion", "image": "images/time-zone.jpeg", "url": "https://uzairbaig991.github.io/Time-Zone-Converter/", "repoUrl": "https://github.com/UzairBaig991/Time-Zone-Converter", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Utility"], "summary": "Interactive time zone converter app displaying live world clocks and instant cross-timezone conversion.", "problem": "Distributed teams and students collaborating internationally constantly need to convert times across time zones.", "idea": "Build a clean browser utility for comparing live global times and converting hours instantly.", "features": ["Instant time conversion across global time zones", "Live current time display for selected regions", "Responsive, zero-dependency JavaScript implementation", "Live on GitHub Pages"]}, {"slug": "expense-tracker-web", "title": "Expense Tracker App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Personal budget & spend ledger", "image": "images/expense-tracker.jpeg", "url": "https://uzairbaig991.github.io/Syntecxhub-Expense-Tracker/", "repoUrl": "https://github.com/UzairBaig991/Syntecxhub-Expense-Tracker", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "FinTech"], "summary": "Interactive expense tracking web application with add, delete, category breakdown, and balance summary features.", "problem": "Tracking daily expenses manually is tedious without an immediate visual summary of income versus spending.", "idea": "Build an intuitive browser-based expense ledger that updates totals and history in real time.", "features": ["Add and categorize expenses with instant balance updates", "Delete and review historical transactions", "Clean financial summary cards", "Hosted live on GitHub Pages"]}, {"slug": "music-playlist-web", "title": "Music Playlist Web Player", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Interactive browser audio playlist", "image": "images/music-Playlist.jpeg", "url": "https://uzairbaig991.github.io/MUSIC-PLAYLIST/", "repoUrl": "https://github.com/UzairBaig991/MUSIC-PLAYLIST", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5 Audio", "CSS3", "Media"], "summary": "Interactive web music playlist with add, delete, search, and audio playback functionality.", "problem": "Managing and playing a custom queue of tracks in the browser requires smooth DOM and audio state synchronization.", "idea": "Create a sleek web music player supporting dynamic playlist search, track management, and playback controls.", "features": ["Play, pause, skip, and scrub audio tracks", "Add, delete, and search songs in the active playlist", "Responsive player interface", "Live on GitHub Pages"]}, {"slug": "simple-todo-web", "title": "Simple To-Do Web App", "category": "HTML/JS", "group": "Web", "year": "2026", "stage": "Live", "highlight": "Minimalist daily task checklist", "image": "images/simple-to-do.jpeg", "url": "https://uzairbaig991.github.io/Simple-To-Do-App/", "repoUrl": "https://github.com/UzairBaig991/Simple-To-Do-App", "role": "Solo Frontend Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Productivity"], "summary": "Interactive browser to-do application with task creation, completion toggling, and tracking.", "problem": "Users often want a fast, zero-setup checklist right in their browser to track daily tasks.", "idea": "Build a minimalist HTML/CSS/JS to-do app with instant keyboard-friendly task entry.", "features": ["Quick task addition and completion toggling", "Clean minimalist task list UI", "Lightweight zero-dependency JavaScript", "Live on GitHub Pages"]}, {"slug": "todo-list-nodejs", "title": "Node.js To-Do List App", "category": "Node.js", "group": "Web", "year": "2026", "stage": "Completed", "highlight": "Full-stack task persistence", "image": "images/Simple To-do App.jpeg", "url": "https://github.com/UzairBaig991/To-Do-App", "repoUrl": "https://github.com/UzairBaig991/To-Do-App", "role": "Solo Full-Stack Developer", "tags": ["Node.js", "JavaScript", "HTML/CSS", "CRUD"], "summary": "Interactive full-stack to-do list application powered by Node.js with task management and tracking.", "problem": "Persisting task lists on a backend server demonstrates full-stack request/response handling and state management.", "idea": "Combine a clean HTML/CSS/JS frontend with a Node.js backend for persistent task management.", "features": ["Server-backed task creation, updates, and deletion", "Interactive completion tracking", "Clean full-stack Node.js architecture", "Source code available on GitHub"]}, {"slug": "guess-the-number-game", "title": "Guess the Number Game", "category": "HTML/JS", "group": "Web", "year": "2024", "stage": "Completed", "highlight": "Interactive logic game & scoring", "image": "images/guess-the-number.jpeg", "url": "https://github.com/UzairBaig991/AnalysisofAlgorithmSE/blob/main/SemesterProject.html", "repoUrl": "https://github.com/UzairBaig991/AnalysisofAlgorithmSE", "role": "Solo Developer", "tags": ["JavaScript", "HTML5", "CSS3", "Game Logic"], "summary": "Interactive number guessing game built with HTML, CSS, and JavaScript featuring dynamic hints and score tracking.", "problem": "Creating engaging browser games requires responsive state feedback, attempt counters, and replayability.", "idea": "Design an interactive number guessing game with binary-search-inspired high/low hints and score tracking.", "features": ["Dynamic high/low hint feedback on every guess", "Attempt counter and high-score tracking", "Instant game reset and replay flow", "Built for Analysis of Algorithms coursework"]}, {"slug": "restaurant-system-assembly", "title": "Restaurant Management System", "category": "Assembly", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "x86 Assembly low-level system", "image": "images/restaurant-system.jpeg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/3rd-Semester-COAL-Restaurant-System.asm", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Systems Developer", "tags": ["Assembly (x86)", "COAL", "Low-Level", "Control Flow"], "summary": "Complete console restaurant management system in Assembly language with time-based menus, order taking, and billing inquiry.", "problem": "Building multi-menu ordering and billing logic directly in Assembly language tests mastery of CPU registers, memory segments, and conditional branching.", "idea": "Implement a complete restaurant ordering and billing system in x86 Assembly for Computer Organization & Assembly Language (COAL).", "features": ["Time-based menu selection (breakfast, lunch, dinner)", "Interactive order placement and register-based arithmetic", "Low-level interrupt I/O and billing summary routines", "Deepened mastery of CPU control flow and memory layout"]}, {"slug": "banking-system-python", "title": "Banking System", "category": "Python", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Core banking ledger & transactions", "image": "images/banking-system.jpg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/3rd-Semester-SE-Banking-System.py", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo Developer", "tags": ["Python", "File Handling", "OOP", "Console App"], "summary": "Complete console banking application in Python supporting account creation, deposits, withdrawals, and balance inquiries.", "problem": "Financial transaction systems must strictly validate balances, prevent overdrafts, and maintain accurate customer ledgers.", "idea": "Build a Python banking application simulating real-world account creation and transaction workflows.", "features": ["Account creation and customer record management", "Deposit and withdrawal processing with balance validation", "Instant balance inquiry and transaction summaries", "Clean modular Python implementation"]}, {"slug": "music-playlist-cpp", "title": "Music Playlist Manager (C++ OOP)", "category": "C++", "group": "Core CS", "year": "2024", "stage": "Completed", "highlight": "Object-oriented audio library", "image": "images/music-playlist.png", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo C++ Developer", "tags": ["C++", "OOP", "Data Structures", "Classes"], "summary": "Object-oriented C++ playlist management system with add, delete, search, and playback simulation.", "problem": "Managing dynamic collections of songs cleanly requires solid encapsulation, classes, and linked data structures.", "idea": "Apply C++ Object-Oriented Programming principles to build a full-featured console playlist manager.", "features": ["Architected with C++ classes, encapsulation, and inheritance", "Add, remove, and search tracks across playlists", "Simulated playback and queue navigation", "Core Object-Oriented Programming milestone project"]}, {"slug": "employee-manager-cpp", "title": "Employee Manager System", "category": "C++", "group": "Core CS", "year": "2023", "stage": "Completed", "highlight": "First C++ CRUD & file system", "image": "images/employee-manager.jpg", "url": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1/blob/main/1st-Semester-Employee-System.cpp", "repoUrl": "https://github.com/UzairBaig991/ALLSOFTWAREPROJECTS1", "role": "Solo C++ Developer", "tags": ["C++", "CRUD", "File I/O", "Programming Fundamentals"], "summary": "Console application in C++ with full CRUD operations and file handling for managing employee records.", "problem": "Organizations need structured record systems to add, search, update, and remove employee data persistently.", "idea": "Build a complete C++ console CRUD application using file streams during 1st-semester Programming Fundamentals.", "features": ["Create, read, update, and delete employee records", "Persistent file storage using C++ fstream", "Fast ID lookup and record filtering", "Foundation project in C++ systems programming"]}];
 const BLOGS = [{"slug": "oop-through-real-projects", "title": "Understanding Object-Oriented Programming Through Real Projects", "category": "C++ & OOP", "dateLabel": "2026", "readTime": "4 min read", "image": "images/music-playlist.png", "summary": "How OOP concepts such as classes, objects, inheritance, and encapsulation were applied while building a Student Management System and Music Playlist Manager in C++.", "body": ["When learning Object-Oriented Programming (OOP) in C++, textbook definitions of encapsulation, inheritance, and polymorphism only truly click once you apply them to real software systems.", "While building my Music Playlist Manager and Employee/Student Management Systems, separating responsibilities into dedicated classes made the codebase dramatically easier to reason about, debug, and extend.", "Encapsulation protected internal state (such as track pointers and employee IDs) from accidental corruption, while clean public methods allowed new features—like multi-field search and sorting—to be added without rewriting core logic."]}, {"slug": "learning-dsa-solving-maze", "title": "Learning Data Structures by Solving a Maze", "category": "Algorithms & DSA", "dateLabel": "2025", "readTime": "5 min read", "image": "images/maze-solver.png", "summary": "A practical explanation of how DFS and BFS algorithms work, demonstrated through a Python-based Maze Solver project and how graph traversal improves problem-solving skills.", "body": ["Graph algorithms can feel abstract on a whiteboard, so I built a visual Maze Solver in Python to watch Depth-First Search (DFS) and Breadth-First Search (BFS) compete in real time.", "Representing the grid as an unweighted graph where each open corridor cell is a vertex made it immediately obvious how a stack-driven DFS dives deep down a single path, while a queue-driven BFS explores layer by layer to guarantee the shortest path.", "Seeing algorithmic complexity translate directly into visual search behavior sharpened my intuition for choosing the right data structure for every engineering problem."]}, {"slug": "designing-invoice-system-astraledger", "title": "Designing a Simple Invoice System for Small Businesses", "category": "Full-Stack Web", "dateLabel": "2026", "readTime": "4 min read", "image": "images/astraledger.jpeg", "summary": "The motivation and development process behind creating Astraledger, a web-based invoice management application supporting GST, service, and non-GST billing for shop owners.", "body": ["Small business and shop owners often get overwhelmed by bloated accounting suites when their daily need is straightforward: generate accurate GST, service, or non-GST bills quickly.", "While engineering Astraledger with Node.js, I focused on reducing the number of clicks required to create, calculate, and print an invoice.", "Working on a real-world billing problem taught me how much user empathy matters in software engineering—clean forms, instant tax math, and reliable record retrieval make all the difference."]}, {"slug": "journey-with-assembly-language", "title": "From Low-Level to High-Level Programming: My Journey with Assembly", "category": "Systems & COAL", "dateLabel": "2025", "readTime": "5 min read", "image": "images/restaurant-system.jpeg", "summary": "Implementing a complete Restaurant Management System in Assembly language and understanding low-level CPU control flow, registers, and memory concepts.", "body": ["Writing a complete Restaurant Management System in x86 Assembly language was one of the most rewarding challenges of my BS Software Engineering degree at Riphah International University.", "Without high-level abstractions, every menu prompt, time-based condition, and bill calculation had to be orchestrated through CPU registers, memory offsets, and conditional jumps.", "That low-level perspective permanently improved how I write high-level C++, Python, Kotlin, and JavaScript—because I always understand what the machine is doing underneath."]}, {"slug": "console-apps-programming-logic", "title": "Building Console Applications to Strengthen Programming Logic", "category": "Software Engineering", "dateLabel": "2024", "readTime": "3 min read", "image": "images/banking-system.jpg", "summary": "Why console-based applications like Banking Systems and record management software are essential for mastering pure programming logic before jumping into UI frameworks.", "body": ["Before diving into React.js, Flutter, or Kotlin Android UI development, building solid console applications in C++ and Python laid the foundation for my engineering mindset.", "In a console Banking System or Employee Manager, there is nowhere to hide flawed logic: your data validation, file streams, state transitions, and edge-case handling must be rock solid.", "Mastering core CRUD workflows and algorithmic thinking in the terminal made transitioning into full-stack web and mobile frameworks smooth and natural."]}, {"slug": "git-and-github-for-se-students", "title": "Why Git and GitHub Are Essential for Software Engineering Students", "category": "Workflow & Tooling", "dateLabel": "2026", "readTime": "3 min read", "image": "images/ERP-System.jpeg", "summary": "How version control improves project organization, team collaboration, and code safety across 31+ academic and internship software projects.", "body": ["Across more than 31 academic, solo, and internship projects—from C++ console tools to Prescripto, UzairMart, and Enterprise Flow ERP—Git and GitHub have been my safety net and portfolio backbone.", "Version control lets you experiment boldly with new features, collaborate cleanly on group projects, and maintain a transparent history of your growth as an engineer."]}];
 
 const ARROW_SVG = `<svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>`;
@@ -1157,7 +1464,7 @@ function renderHomePage() {
           <p class="eyebrow"><span class="hero-role-cycler" id="hero-role-text">Full-Stack Developer</span><span class="typewriter-caret" aria-hidden="true"></span> · Rawalpindi, Pakistan</p>
           <h1><span>Uzair</span><span class="outline"><b>Baig</b></span></h1>
           <div class="hero-badges">
-            <a href="#work" class="hero-badge"><i></i> 45+ Shipped Projects</a>
+            <a href="#work" class="hero-badge"><i></i> 46+ Shipped Projects</a>
             <a href="#about" class="hero-badge"><i></i> 2 Completed Internships</a>
             <a href="#about" class="hero-badge"><i></i> BS SE @ Riphah (5th Sem)</a>
             <a href="#about" class="hero-badge"><i></i> Cisco CPA C++ Certified</a>
@@ -1179,7 +1486,7 @@ with C++, Python, React &amp; Kotlin.</p>
     <section class="sec statement tone-contrast reveal" style="--win:'about-me'">
       <p class="eyebrow">About me</p>
       <p class="statement-text" id="home-statement-text" style="--n:28">
-        ${wordsSpan("I'm a software engineering student at Riphah International University, with internship experience at Arch Technologies & Crixsoft Solution and 45+ hands-on projects across web, mobile and core CS.")}
+        ${wordsSpan("I'm a software engineering student at Riphah International University, with internship experience at Arch Technologies & Crixsoft Solution and 46+ hands-on projects across web, mobile and core CS.")}
       </p>
       <a class="btn" href="#about">${rollText('More about me')} ${ARROW_SVG}</a>
     </section>
@@ -1193,7 +1500,7 @@ with C++, Python, React &amp; Kotlin.</p>
         ${featured.map((p, i) => renderWorkCard(p, i)).join('')}
       </div>
       <div class="sec-foot">
-        <a class="btn btn-primary" href="#work">${rollText('See all 45 projects')} ${ARROW_SVG}</a>
+        <a class="btn btn-primary" href="#work">${rollText('See all 46 projects')} ${ARROW_SVG}</a>
       </div>
     </section>
 
@@ -1203,7 +1510,7 @@ with C++, Python, React &amp; Kotlin.</p>
       </header>
       <dl class="stats">
         <div>
-          <dt>45+</dt>
+          <dt>46+</dt>
           <dd>Software projects built across web, mobile, and core CS</dd>
         </div>
         <div>
@@ -1242,7 +1549,7 @@ with C++, Python, React &amp; Kotlin.</p>
         <div>
           <h3>Web &amp; Mobile Frameworks</h3>
           <div class="tag-row">
-            <span class="tag" data-skill-filter="Node.js">Node.js<span class="tag-cnt">10</span></span>
+            <span class="tag" data-skill-filter="Node.js">Node.js<span class="tag-cnt">11</span></span>
             <span class="tag" data-skill-filter="React.js">React.js<span class="tag-cnt">2</span></span>
             <span class="tag" data-skill-filter="Flutter">Flutter &amp; Dart<span class="tag-cnt">2</span></span>
             <span class="tag" data-skill-filter="React Native">React Native<span class="tag-cnt">1</span></span>
@@ -1257,7 +1564,7 @@ with C++, Python, React &amp; Kotlin.</p>
             <span class="tag" data-skill-filter="DSA">DSA &amp; Graph Algorithms<span class="tag-cnt">2</span></span>
             <span class="tag" data-skill-filter="Python">Artificial Intelligence &amp; ML</span>
             <span class="tag" data-skill-filter="HTML/JS">OS &amp; Computer Graphics</span>
-            <span class="tag" data-skill-filter="All">Git &amp; GitHub<span class="tag-cnt">45</span></span>
+            <span class="tag" data-skill-filter="All">Git &amp; GitHub<span class="tag-cnt">46</span></span>
           </div>
         </div>
       </div>
@@ -1304,6 +1611,44 @@ with C++, Python, React &amp; Kotlin.</p>
       </ol>
     </section>
 
+    <section class="sec tone-panel reveal" style="--win:'skill-constellation'">
+      <header class="sec-head">
+        <p class="eyebrow">Interactive skill map</p>
+        <h2>${wordsSpan('Explore my stack visually')}</h2>
+      </header>
+      <div class="constellation-box">
+        <canvas id="skill-constellation-canvas"></canvas>
+        <span class="constellation-hint">Move cursor to interact · Click any glowing node to filter projects</span>
+      </div>
+    </section>
+
+    <section class="sec tone-dark reveal" style="--win:'terminal.sh'">
+      <header class="sec-head">
+        <p class="eyebrow">Interactive shell</p>
+        <h2>${wordsSpan('Explore via developer terminal')}</h2>
+      </header>
+      <div class="term-shell">
+        <div class="term-chips" role="group" aria-label="Quick terminal commands">
+          <button type="button" class="term-chip" data-term-cmd="help">help</button>
+          <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
+          <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
+          <button type="button" class="term-chip" data-term-cmd="projects --live">projects --live</button>
+          <button type="button" class="term-chip" data-term-cmd="internships">internships</button>
+          <button type="button" class="term-chip" data-term-cmd="theme violet">theme violet</button>
+          <button type="button" class="term-chip" data-term-cmd="matrix">matrix</button>
+          <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+        </div>
+        <div class="term-output" id="term-output" aria-live="polite">
+          <div class="term-line term-line-ok">Welcome to UzairOS v2.6 (Rawalpindi/Islamabad · BS Software Engineering)</div>
+          <div class="term-line term-line-muted">Type 'help' or click a command chip above to inspect skills, internships, live demos, or switch themes.</div>
+        </div>
+        <form class="term-input-row" id="term-form">
+          <span class="term-prompt">uzair@portfolio:~$</span>
+          <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (e.g., whoami, skills, matrix, theme cyan)..."/>
+        </form>
+      </div>
+    </section>
+
     <section class="sec cta tone-dark reveal" style="--win:'lets-talk'">
       <p class="eyebrow">Let's talk</p>
       <h2>${wordsSpan('Have a role or project', 0)} <em>${wordsSpan('in mind?', 5)}</em></h2>
@@ -1331,10 +1676,31 @@ function renderAboutPage() {
 
     <section class="sec tone-accent2 reveal" style="--win:'profile'">
       <div class="profile">
-        <div class="profile-word" aria-hidden="true">
-          <span>BUILD</span>
-          <span>THINK</span>
-          <span>SHIP</span>
+        <div class="holo-wrap">
+          <div class="holo-id-card" id="holo-id-card">
+            <div class="holo-top">
+              <span>DEV PASS // #UB-2026</span>
+              <span class="holo-chip-badge">● OPEN TO WORK</span>
+            </div>
+            <div class="holo-body">
+              <img src="images/my-picture-3.jpg" alt="Uzair Baig" class="holo-avatar"/>
+              <div class="holo-meta">
+                <h3>Uzair Baig</h3>
+                <p>Full-Stack &amp; Mobile Engineer</p>
+                <p>Riphah International University</p>
+              </div>
+            </div>
+            <div class="holo-grid">
+              <div><small>Projects</small><b>46+</b></div>
+              <div><small>Internships</small><b>02</b></div>
+              <div><small>Semester</small><b>5th BS SE</b></div>
+            </div>
+            <div class="holo-actions">
+              <button type="button" data-copy-email>Copy Email</button>
+              <button type="button" data-share-site>Share Portfolio</button>
+            </div>
+            <div class="holo-barcode" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="profile-copy">
           <div class="about-portrait-wrap">
@@ -1351,7 +1717,7 @@ function renderAboutPage() {
               <dd>Semester, BS Software Engineering</dd>
             </div>
             <div>
-              <dt>45+</dt>
+              <dt>46+</dt>
               <dd>Academic &amp; full-stack projects</dd>
             </div>
             <div>
@@ -1581,7 +1947,7 @@ function renderAboutPage() {
           <div class="timeline-row">
             <span class="timeline-period">2023 – 2026</span>
             <span class="timeline-head">
-              <h3>45+ Completed Software Projects &amp; Astraledger Billing System</h3>
+              <h3>46+ Completed Software Projects &amp; Astraledger Billing System</h3>
               <span class="timeline-org">Designed real-world small-business invoice software and 30+ apps across C++, Python, Assembly, JS, React, Flutter &amp; Kotlin</span>
             </span>
           </div>
@@ -1639,7 +2005,7 @@ function renderWorkPage() {
     <header class="page-head">
       <p class="eyebrow">Selected projects</p>
       <h1>${wordsSpan("Things I've", 0)} <em>${wordsSpan('built.', 2)}</em></h1>
-      <p class="page-intro">All 45 web, mobile, AI, game, algorithm, and systems projects from my software engineering studies, internships, and independent work.</p>
+      <p class="page-intro">All 46 web, mobile, AI, game, algorithm, and systems projects from my software engineering studies, internships, and independent work.</p>
     </header>
     <section class="sec tone-dark" style="--win:'selected-projects'">
       <div class="filters">
@@ -2215,6 +2581,12 @@ function initPageEvents() {
     });
   }
 
+  initInteractiveTerminal();
+  initSkillConstellation();
+  initHoloCard();
+  initStatCounters();
+  bindUtilityButtons();
+
   // Magnetic subtle pull on primary buttons
   document.querySelectorAll('.btn, .social-icons a, .footer-socials a').forEach(btn => {
     if (btn.dataset.magInit) return;
@@ -2544,7 +2916,7 @@ paletteDots.forEach(btn => {
   const SEARCH_INDEX = [
     { title: 'Home', meta: 'Page · Overview', href: '#home' },
     { title: 'About Uzair Baig', meta: 'Page · Education, Internships & Story', href: '#about' },
-    { title: 'All 45 Projects', meta: 'Page · Portfolio Work (Cards & Console)', href: '#work' },
+    { title: 'All 46 Projects', meta: 'Page · Portfolio Work (Cards & Console)', href: '#work' },
     { title: 'Blog & Insights', meta: 'Page · 6 Engineering Articles', href: '#blog' },
     { title: 'Contact & Resume', meta: 'Page · Get in Touch & Download CV', href: '#contact' },
     { title: 'All Contact Links', meta: 'Page · Email, Phone, GitHub, LinkedIn', href: '#links' },
@@ -2643,7 +3015,7 @@ paletteDots.forEach(btn => {
   let messages = [
     {
       role: 'assistant',
-      text: "Hi! I'm UZAIR.i, Uzair Baig's portfolio assistant. Ask me about his 45+ projects, internships at Arch Technologies & Crixsoft Solution, skills, or how to get in touch."
+      text: "Hi! I'm UZAIR.i, Uzair Baig's portfolio assistant. Ask me about his 46+ projects, internships at Arch Technologies & Crixsoft Solution, skills, or how to get in touch."
     }
   ];
 
@@ -2709,12 +3081,12 @@ paletteDots.forEach(btn => {
     }
     if (s.includes('built') || s.includes('project') || s.includes('astraledger') || s.includes('erp') || s.includes('kotlin') || s.includes('flutter')) {
       return {
-        text: "Uzair has built 45+ projects! Highlights include:\n• Astraledger (Node.js GST & billing invoice system)\n• Enterprise Flow ERP (Node.js enterprise workflow suite)\n• UzairMart, MediCare Pharmacy, Crypto Tracker & Quiz App (Kotlin Android)\n• AI Recipe Finder (Flutter) & Invoice Maker (React Native)\n• Visual Maze Solver (Python DFS/BFS) & Restaurant System (x86 Assembly).",
-        links: [{ label: 'Browse All 45 Projects', href: '#work' }, { label: 'Astraledger Case Study', href: '#work/astraledger' }]
+        text: "Uzair has built 46+ projects! Highlights include:\n• Astraledger (Node.js GST & billing invoice system)\n• Enterprise Flow ERP (Node.js enterprise workflow suite)\n• UzairMart, MediCare Pharmacy, Crypto Tracker & Quiz App (Kotlin Android)\n• AI Recipe Finder (Flutter) & Invoice Maker (React Native)\n• Visual Maze Solver (Python DFS/BFS) & Restaurant System (x86 Assembly).",
+        links: [{ label: 'Browse All 46 Projects', href: '#work' }, { label: 'Astraledger Case Study', href: '#work/astraledger' }]
       };
     }
     return {
-      text: "Uzair Baig is a 5th-semester BS Software Engineering student at Riphah International University (Rawalpindi/Islamabad) and an aspiring full-stack & mobile developer with 45+ projects in C++, Python, React.js, Node.js, React Native, Flutter, and Kotlin.",
+      text: "Uzair Baig is a 5th-semester BS Software Engineering student at Riphah International University (Rawalpindi/Islamabad) and an aspiring full-stack & mobile developer with 46+ projects in C++, Python, React.js, Node.js, React Native, Flutter, and Kotlin.",
       links: [{ label: 'See All Projects', href: '#work' }, { label: 'More About Uzair', href: '#about' }, { label: 'Get in Touch', href: '#contact' }]
     };
   }
@@ -2970,6 +3342,453 @@ paletteDots.forEach(btn => {
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb(); });
 })();
+
+
+/* === GLASS TOAST NOTIFICATION === */
+let toastTimer = 0;
+function showToast(message) {
+  const el = document.getElementById('glass-toast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* === OPTIONAL WEB AUDIO TACTILE MICRO-SOUND ENGINE === */
+let soundEnabled = false;
+let audioCtx = null;
+function playTone(freq = 520, dur = 0.045, type = 'sine', gainVal = 0.03) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+document.getElementById('sound-toggle-btn')?.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  const lbl = document.getElementById('sound-toggle-label');
+  if (lbl) lbl.textContent = soundEnabled ? 'Sound FX: On' : 'Sound FX: Off';
+  if (soundEnabled) {
+    playTone(660, 0.08, 'triangle', 0.04);
+    showToast('Tactile Sound FX enabled');
+  } else {
+    showToast('Sound FX muted');
+  }
+});
+
+document.addEventListener('pointerdown', e => {
+  if (soundEnabled && e.target.closest('a, button, summary, .tag')) {
+    playTone(460, 0.04, 'sine', 0.025);
+  }
+}, { passive: true });
+
+function bindUtilityButtons() {
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    if (btn.dataset.utilInit) return;
+    btn.dataset.utilInit = '1';
+    btn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('baiguzair53@gmail.com').then(() => {
+        playTone(740, 0.07, 'triangle', 0.035);
+        showToast('Copied baiguzair53@gmail.com to clipboard!');
+      }).catch(() => {
+        showToast('Email: baiguzair53@gmail.com');
+      });
+    });
+  });
+  document.querySelectorAll('[data-share-site]').forEach(btn => {
+    if (btn.dataset.utilInit) return;
+    btn.dataset.utilInit = '1';
+    btn.addEventListener('click', () => {
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: 'Uzair Baig — Software Engineer', url: shareUrl }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(shareUrl).then(() => {
+          playTone(740, 0.07, 'triangle', 0.035);
+          showToast('Portfolio link copied to clipboard!');
+        });
+      }
+    });
+  });
+}
+bindUtilityButtons();
+
+/* === MATRIX CODE RAIN EASTER EGG === */
+let matrixRunning = false;
+let matrixRaf = 0;
+function toggleMatrixMode(forceState) {
+  matrixRunning = typeof forceState === 'boolean' ? forceState : !matrixRunning;
+  document.documentElement.classList.toggle('matrix-on', matrixRunning);
+  const canvas = document.getElementById('matrix-canvas');
+  if (!canvas) return;
+  if (!matrixRunning) {
+    cancelAnimationFrame(matrixRaf);
+    showToast('Matrix mode disabled');
+    return;
+  }
+  showToast('Matrix mode activated — type "matrix" again to stop');
+  const ctx = canvas.getContext('2d');
+  const chars = '01UZAIRBAIG<>{}[]/*+-=C++PYTS';
+  let cols = 0;
+  let drops = [];
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / 18);
+    drops = Array.from({ length: cols }, () => Math.random() * -40);
+  }
+  resize();
+  let lastFrame = 0;
+  function draw(ts) {
+    if (!matrixRunning) return;
+    if (ts - lastFrame > 45) {
+      lastFrame = ts;
+      ctx.fillStyle = 'rgba(8, 9, 15, 0.09)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#f59e0b';
+      ctx.fillStyle = accent;
+      ctx.font = '14px "IBM Plex Mono", monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(ch, i * 18, drops[i] * 18);
+        if (drops[i] * 18 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 0.9;
+      }
+    }
+    matrixRaf = requestAnimationFrame(draw);
+  }
+  matrixRaf = requestAnimationFrame(draw);
+}
+
+/* === INTERACTIVE DEVELOPER TERMINAL (terminal.sh) === */
+function initInteractiveTerminal() {
+  const form = document.getElementById('term-form');
+  const input = document.getElementById('term-input');
+  const output = document.getElementById('term-output');
+  if (!form || !input || !output || form.dataset.termInit) return;
+  form.dataset.termInit = '1';
+
+  function printLine(htmlContent, cls = '') {
+    const div = document.createElement('div');
+    div.className = `term-line ${cls}`;
+    div.innerHTML = htmlContent;
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function runCommand(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    playTone(580, 0.04, 'square', 0.018);
+    printLine(`uzair@portfolio:~$ ${cmd.replace(/</g, '&lt;')}`, 'term-line-cmd');
+    const parts = cmd.toLowerCase().split(/\s+/);
+    const base = parts[0];
+    const arg = parts[1] || '';
+
+    if (base === 'help') {
+      printLine(
+        `Available commands:\n` +
+        `  whoami            — Developer profile & current status\n` +
+        `  skills            — Tech stack proficiency breakdown\n` +
+        `  projects          — List top projects (use 'projects --live' for live demos)\n` +
+        `  internships       — Completed tech internships\n` +
+        `  education         — University & certifications\n` +
+        `  theme <name>      — Switch palette (amber|violet|emerald|rose|cyan|light|dark)\n` +
+        `  matrix            — Toggle Matrix code rain background\n` +
+        `  contact / cv      — Contact links or download CV\n` +
+        `  clear             — Clear terminal screen`
+      );
+    } else if (base === 'whoami') {
+      printLine(
+        `Uzair Baig — Full-Stack & Mobile Software Engineer\n` +
+        `Location : Rawalpindi / Islamabad, Pakistan (UTC+5)\n` +
+        `Degree   : BS Software Engineering (5th Semester @ Riphah International University)\n` +
+        `Portfolio: 46+ shipped projects · 54 GitHub repositories\n` +
+        `Status   : Open to internships, full-stack & mobile roles`,
+        'term-line-ok'
+      );
+    } else if (base === 'skills') {
+      printLine(
+        `[██████████] C++ & OOP (Cisco CPA Certified)\n` +
+        `[█████████░] JavaScript / TypeScript / Node.js / React.js\n` +
+        `[█████████░] Kotlin (Android) & Flutter / React Native\n` +
+        `[████████░░] Python, AI/ML & Graph Algorithms (DFS/BFS/A*)\n` +
+        `[███████░░░] PHP, x86 Assembly (COAL) & DBMS`
+      );
+    } else if (base === 'projects') {
+      const list = arg === '--live'
+        ? PROJECTS.filter(p => p.stage === 'Live')
+        : PROJECTS.slice(0, 8);
+      printLine(
+        list.map((p, i) => `  ${String(i + 1).padStart(2, '0')}. <a href="#work/${p.slug}">${p.title}</a> [${p.category} · ${p.year}]`).join('\n') +
+        `\n  → <a href="#work">Browse all ${PROJECTS.length} projects</a>`
+      );
+    } else if (base === 'internships') {
+      printLine(
+        `1. Android App Development Intern — Crixsoft Solution (Jul–Aug 2026)\n` +
+        `   Built native Kotlin Android apps & mobile UI flows.\n` +
+        `2. Web Development Intern — Arch Technologies, Islamabad (Mar–May 2026)\n` +
+        `   8-week full-stack engineering internship with React.js & Node.js.`
+      );
+    } else if (base === 'education') {
+      printLine(
+        `• BS Software Engineering — Riphah International University (2023–2027, 5th Sem)\n` +
+        `• HSSC (Intermediate) — F.G. Sir Syed College, Rawalpindi (2021–2023)\n` +
+        `• Cert: CPA: Programming Essentials in C++ — Cisco Networking Academy`
+      );
+    } else if (base === 'theme') {
+      const valid = ['amber', 'violet', 'emerald', 'rose', 'cyan'];
+      if (arg === 'light' || arg === 'dark') {
+        document.documentElement.classList.toggle('light', arg === 'light');
+        try { localStorage.setItem('portfolio-theme', arg); } catch (e) {}
+        printLine(`Switched display mode to: ${arg}`, 'term-line-ok');
+        showToast(`Theme switched to ${arg} mode`);
+      } else if (valid.includes(arg)) {
+        document.documentElement.setAttribute('data-palette', arg);
+        try { localStorage.setItem('portfolio-palette', arg); } catch (e) {}
+        syncPaletteDots();
+        printLine(`Applied color palette: ${arg}`, 'term-line-ok');
+        showToast(`Palette switched to ${arg}`);
+      } else {
+        printLine(`Usage: theme [amber | violet | emerald | rose | cyan | light | dark]`, 'term-line-muted');
+      }
+    } else if (base === 'matrix') {
+      toggleMatrixMode();
+      printLine(matrixRunning ? 'Matrix rain ENGAGED.' : 'Matrix rain disengaged.', 'term-line-ok');
+    } else if (base === 'contact') {
+      printLine(`Email: <a href="mailto:baiguzair53@gmail.com">baiguzair53@gmail.com</a> · Phone: +92 314 5487196 · <a href="#contact">Open Contact Page</a>`);
+    } else if (base === 'cv') {
+      printLine(`Opening Resume PDF → <a href="Uzair-Baig-CV.pdf" target="_blank" download>Uzair-Baig-CV.pdf</a>`, 'term-line-ok');
+    } else if (base === 'clear') {
+      output.innerHTML = '';
+    } else {
+      printLine(`Command not found: '${cmd}'. Type 'help' to see available commands.`, 'term-line-muted');
+    }
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    runCommand(input.value);
+    input.value = '';
+  });
+
+  document.querySelectorAll('[data-term-cmd]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      runCommand(chip.getAttribute('data-term-cmd'));
+      input.focus();
+    });
+  });
+}
+
+/* === INTERACTIVE SKILL CONSTELLATION CANVAS === */
+let constellationCleanup = null;
+function initSkillConstellation() {
+  if (constellationCleanup) { constellationCleanup(); constellationCleanup = null; }
+  const canvas = document.getElementById('skill-constellation-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const box = canvas.parentElement;
+
+  const NODES_DEF = [
+    { label: 'TypeScript', cat: 'TypeScript', r: 28 },
+    { label: 'Node.js', cat: 'Node.js', r: 32 },
+    { label: 'React.js', cat: 'React.js', r: 26 },
+    { label: 'Kotlin', cat: 'Kotlin', r: 28 },
+    { label: 'Flutter', cat: 'Flutter', r: 25 },
+    { label: 'Python / AI', cat: 'Python', r: 29 },
+    { label: 'C++ / OOP', cat: 'C++', r: 28 },
+    { label: 'HTML / JS', cat: 'HTML/JS', r: 30 },
+    { label: 'DSA', cat: 'DSA', r: 23 },
+    { label: 'React Native', cat: 'React Native', r: 22 },
+    { label: 'PHP', cat: 'PHP', r: 21 },
+    { label: 'Assembly', cat: 'Assembly', r: 22 }
+  ];
+
+  let W = 0, H = 0, dpr = 1;
+  let nodes = [];
+  let pointer = { x: -999, y: -999 };
+  let hoveredNode = null;
+  let rafId = 0;
+
+  function resize() {
+    const rect = box.getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!nodes.length) {
+      nodes = NODES_DEF.map((n, i) => {
+        const angle = (i / NODES_DEF.length) * Math.PI * 2;
+        const radX = Math.min(W * 0.34, 280);
+        const radY = Math.min(H * 0.33, 130);
+        return {
+          ...n,
+          x: W / 2 + Math.cos(angle) * radX + (Math.random() - 0.5) * 40,
+          y: H / 2 + Math.sin(angle) * radY + (Math.random() - 0.5) * 30,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45
+        };
+      });
+    }
+  }
+  resize();
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue('--accent').trim() || '#f59e0b';
+    const accent2 = styles.getPropertyValue('--accent2').trim() || '#a855f7';
+    const fg = styles.getPropertyValue('--fg').trim() || '#eef0f8';
+
+    hoveredNode = null;
+    for (const n of nodes) {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < n.r + 12 || n.x > W - n.r - 12) n.vx *= -1;
+      if (n.y < n.r + 12 || n.y > H - n.r - 12) n.vy *= -1;
+      n.x = Math.max(n.r + 12, Math.min(W - n.r - 12, n.x));
+      n.y = Math.max(n.r + 12, Math.min(H - n.r - 12, n.y));
+
+      const dist = Math.hypot(pointer.x - n.x, pointer.y - n.y);
+      if (dist < n.r + 8) hoveredNode = n;
+      else if (dist < 140) {
+        n.x -= ((pointer.x - n.x) / dist) * 0.45;
+        n.y -= ((pointer.y - n.y) / dist) * 0.45;
+      }
+    }
+
+    // Draw constellation links
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 210) {
+          const isHot = hoveredNode === a || hoveredNode === b;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = isHot ? accent : 'rgba(180, 190, 220, 0.16)';
+          ctx.lineWidth = isHot ? 1.8 : 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw nodes
+    for (const n of nodes) {
+      const isHot = hoveredNode === n;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, isHot ? n.r + 5 : n.r, 0, Math.PI * 2);
+      ctx.fillStyle = isHot ? accent : 'rgba(17, 19, 32, 0.85)';
+      ctx.fill();
+      ctx.lineWidth = isHot ? 2.5 : 1.5;
+      ctx.strokeStyle = isHot ? '#ffffff' : accent2;
+      ctx.stroke();
+
+      ctx.font = `${isHot ? '600 12px' : '500 11px'} "IBM Plex Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isHot ? '#08090f' : fg;
+      ctx.fillText(n.label, n.x, n.y);
+    }
+
+    rafId = requestAnimationFrame(render);
+  }
+
+  function onMove(e) {
+    const r = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+  }
+  function onLeave() { pointer.x = -999; pointer.y = -999; }
+  function onClick() {
+    if (hoveredNode) {
+      playTone(620, 0.06, 'triangle', 0.035);
+      activeWorkCategory = hoveredNode.cat;
+      activeWorkQuery = '';
+      window.location.hash = '#work';
+    }
+  }
+
+  canvas.addEventListener('pointermove', onMove, { passive: true });
+  canvas.addEventListener('pointerleave', onLeave);
+  canvas.addEventListener('click', onClick);
+  window.addEventListener('resize', resize, { passive: true });
+  rafId = requestAnimationFrame(render);
+
+  constellationCleanup = () => {
+    cancelAnimationFrame(rafId);
+    canvas.removeEventListener('pointermove', onMove);
+    canvas.removeEventListener('pointerleave', onLeave);
+    canvas.removeEventListener('click', onClick);
+    window.removeEventListener('resize', resize);
+  };
+}
+
+/* === 3D HOLOGRAPHIC DEVELOPER ID PASS === */
+function initHoloCard() {
+  const card = document.getElementById('holo-id-card');
+  if (!card || card.dataset.holoInit) return;
+  card.dataset.holoInit = '1';
+  card.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--hx', `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty('--hy', `${(py * 100).toFixed(1)}%`);
+    card.style.setProperty('--hrx', `${((0.5 - py) * 14).toFixed(2)}deg`);
+    card.style.setProperty('--hry', `${((px - 0.5) * 16).toFixed(2)}deg`);
+  }, { passive: true });
+  card.addEventListener('pointerleave', () => {
+    card.style.setProperty('--hrx', '0deg');
+    card.style.setProperty('--hry', '0deg');
+  });
+}
+
+/* === ANIMATED STAT COUNTERS === */
+function initStatCounters() {
+  const els = document.querySelectorAll('.stats dt');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    for (const ent of entries) {
+      if (!ent.isIntersecting || ent.target.dataset.counted) continue;
+      ent.target.dataset.counted = '1';
+      const raw = ent.target.textContent.trim();
+      const match = raw.match(/^(\d+)(.*)$/);
+      if (!match) continue;
+      const target = parseInt(match[1], 10);
+      const suffix = match[2] || '';
+      const start = performance.now();
+      const dur = 950;
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        ent.target.textContent = `${Math.max(1, Math.round(target * eased))}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+        else ent.target.textContent = raw;
+      }
+      requestAnimationFrame(step);
+      io.unobserve(ent.target);
+    }
+  }, { threshold: 0.35 });
+  els.forEach(el => io.observe(el));
+}
 
 </script>
 </body>
